@@ -1,0 +1,67 @@
+<div id="menu">
+    <div id="logo">
+        <a href="/index.html">
+            <img src="/vadis.png" alt="Logo" onerror="this.src='https://via.placeholder.com/150x60?text=LOGO'">
+        </a>
+    </div>
+    
+    <div id="nav">
+        <a href="/index.html">Ana Sayfa</a>
+        <a href="/sayfalar/about.html">Hakkımızda</a>
+        <a href="/sayfalar/services.html">Hizmetler</a>
+        <a href="/sayfalar/contact.html">İletişim</a>
+        
+        <div class="cart-container">
+            <a href="/sayfalar/shopping-cart.html" class="cart-icon">
+                🛒 <span>Sepetim</span>
+                <!-- JAVASCRIPT BU ELEMENTI DEĞIŞTIRIR -->
+                <span id="global-cart-badge">0</span>
+            </a>
+        </div>
+
+        <div class="settings-container">
+            <a href="/sayfalar/settings.html" class="settings-icon">⚙️</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* NAVBAR TEMEL STİLLERİ */
+    #menu { 
+        height: 80px; 
+        background: #001f36; 
+        display: flex; 
+        align-items: center; 
+        justify-content: space-between; 
+        padding: 0 60px; 
+        position: sticky; 
+        top: 0; 
+        z-index: 1000; 
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    #logo img { height: 150px; display: block; }
+    #nav { display: flex; align-items: center; gap: 30px; }
+    #nav a { color: white; text-decoration: none; font-size: 18px; transition: 0.3s; }
+    #nav a:hover { color: #38bdf8; }
+
+    /* SEPET CONTAINER VE KIRMIZI ROZET */
+    .cart-container { position: relative; display: flex; align-items: center; }
+    .cart-icon { font-size: 18px; color: white; text-decoration: none; display: flex; align-items: center; gap: 8px; position: relative; }
+    
+    #global-cart-badge {
+        background-color: #ef4444;
+        color: white;
+        font-size: 11px;
+        font-weight: bold;
+        padding: 5px 5px;
+        border-radius: 50%;
+        border: 2px solid #001f36;
+        position: absolute;
+        top: -10px;
+        right: -12px;
+        display: none; /* Ürün yoksa gizlenir */
+        line-height: 1;
+    }
+
+    .settings-icon { font-size: 20px; color: white; text-decoration: none; }
+</style>

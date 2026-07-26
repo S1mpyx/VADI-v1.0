@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VADI Air Systems | Havacılık ve Teknoloji Market</title>
+    <style>
+        /* Orijinal deneme200.html stillerini buraya yapıştır */
+        body { background: #0f172a; color: white; font-family: Arial, sans-serif; }
+        .hero { padding: 100px 20px; text-align: center; }
+        nav { display: flex; justify-content: space-around; padding: 20px; background: rgba(0,0,0,0.3); }
+        .counter-section { display: flex; justify-content: center; gap: 50px; padding: 50px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo font-bold text-xl">VADI Air</div>
+        <ul class="flex gap-6">
+            <li data-i18n="navHome">Ana Sayfa</li>
+            <li data-i18n="navProducts">Ürünler</li>
+            <li data-i18n="navAbout">Hakkımızda</li>
+            <li data-i18n="navContact">İletişim</li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h1 class="text-5xl font-bold mb-4" data-i18n="heroTitle">Geleceğin Teknolojileri, Gökyüzünün İmzası</h1>
+        <p class="text-xl text-slate-400 mb-8" data-i18n="heroSub">VADI Air Systems ile havacılık dünyasındaki en gelişmiş savunma sistemlerini keşfedin.</p>
+        <button class="bg-sky-600 px-8 py-3 rounded-full font-bold" data-i18n="heroBtn">Ürünleri İncele</button>
+    </section>
+
+    <div class="countert-section">
+        <div class="text-center">
+            <div class="text-4xl font-bold counter" data-target="1500">0</div>
+            <p class="text-slate-400" data-i18n="statsHappy">Mutlu Müşteri</p>
+        </div>
+        <div class="text-center">
+            <div class="text-4xl font-bold counter" data-target="85">0</div>
+            <p class="text-slate-400" data-i18n="statsProject">Tamamlanan Proje</p>
+        </div>
+    </div>
+
+    <footer class="p-10 border-t border-white/5 text-center text-slate-500">
+        <p data-i18n="footerText">© 2026 VADI Air Systems - Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script>
+        // TÜM DİLLERİN SÖZLÜĞÜ (DİĞER SAYFALARLA AYNI OLMALI)
+        const translations = {
+            tr: {
+                navHome: "Ana Sayfa", navProducts: "Ürünler", navAbout: "Hakkımızda", navContact: "İletişim",
+                heroTitle: "Geleceğin Teknolojileri, Gökyüzünün İmzası",
+                heroSub: "VADI Air Systems ile havacılık dünyasındaki en gelişmiş savunma sistemlerini keşfedin.",
+                heroBtn: "Ürünleri İncele",
+                statsHappy: "Mutlu Müşteri", statsProject: "Tamamlanan Proje",
+                footerText: "© 2026 VADI Air Systems - Tüm Hakları Saklıdır."
+            },
+            en: {
+                navHome: "Home", navProducts: "Products", navAbout: "About Us", navContact: "Contact",
+                heroTitle: "Future Technologies, Signature of the Sky",
+                heroSub: "Explore the most advanced defense systems in aviation with VADI Air Systems.",
+                heroBtn: "Browse Products",
+                statsHappy: "Happy Customers", statsProject: "Completed Projects",
+                footerText: "© 2026 VADI Air Systems - All Rights Reserved."
+            },
+            es: {
+                navHome: "Inicio", navProducts: "Productos", navAbout: "Nosotros", navContact: "Contacto",
+                heroTitle: "Tecnologías del Futuro, Firma del Cielo",
+                heroSub: "Explore los sistemas de defensa más avanzados con VADI Air Systems.",
+                heroBtn: "Ver Productos",
+                statsHappy: "Clientes Felices", statsProject: "Proyectos Completados",
+                footerText: "© 2026 VADI Air Systems - Todos los Derechos Reservados."
+            },
+            de: {
+                navHome: "Startseite", navProducts: "Produkte", navAbout: "Über Uns", navContact: "Kontakt",
+                heroTitle: "Technologien der Zukunft, Unterschrift des Himmels",
+                heroSub: "Entdecken Sie die fortschrittlichsten Verteidigungssysteme bei VADI Air Systems.",
+                heroBtn: "Produkte Durchsuchen",
+                statsHappy: "Zufriedene Kunden", statsProject: "Abgeschlossene Projekte",
+                footerText: "© 2026 VADI Air Systems - Alle Rechte Vorbehalten."
+            },
+            fr: {
+                navHome: "Accueil", navProducts: "Produits", navAbout: "À Propos", navContact: "Contact",
+                heroTitle: "Technologies du Futur, Signature du Ciel",
+                heroSub: "Explorez les systèmes de défense les plus avancés avec VADI Air Systems.",
+                heroBtn: "Voir les Produits",
+                statsHappy: "Clients Heureux", statsProject: "Projets Terminés",
+                footerText: "© 2026 VADI Air Systems - Tous Droits Réservés."
+            }
+        };
+
+        // SAYFA YÜKLENDİĞİNDE ÇALIŞACAK ANA FONKSİYON
+        window.onload = function() {
+            // 1. Hafızadaki dili oku (LocalStorage)
+            const currentLang = localStorage.getItem('vadi_lang') || 'tr';
+            
+            // 2. Sayfadaki metinleri dile göre güncelle
+            applyTranslations(currentLang);
+            
+            // 3. Mevcut sayaç fonksiyonunu başlat
+            if (typeof startCounters === "function") startCounters();
+        };
+
+        function applyTranslations(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.innerText = translations[lang][key];
+                }
+            });
+        }
+
+        // Mevcut sayaç fonksiyonun (deneme200'den alındı)
+        function startCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const updateCount = () => {
+                    const count = +counter.innerText;
+                    const inc = target / 200;
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+    </script>
+</body>
+</html>

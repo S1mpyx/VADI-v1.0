@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gizlilik Politikası - Havacılık ve Teknoloji</title>
+    <style>
+        /* Temel Stil Ayarları */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #020617;
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+       
+        /* Sepet İkonu ve Badge */
+        .cart-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-badge {
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            border: 2px solid #001f36;
+            display: none;
+        }
+
+        /* Hero (Başlık) Bölümü */
+        #privacy-hero {
+            height: 50vh;
+            background: linear-gradient(to bottom, rgba(2,6,23,0.6), #020617), url('arkaplan.png') center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        #privacy-hero h1 {
+            font-size: 45px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .blue-line {
+            width: 80px;
+            height: 4px;
+            background: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        /* İçerik Kartı */
+        .content-section {
+            max-width: 1000px;
+            margin: -80px auto 50px;
+            background: #0f172a;
+            padding: 60px;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid #1e293b;
+        }
+
+        .privacy-block {
+            margin-bottom: 35px;
+        }
+
+        .privacy-block h2 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+            font-size: 24px;
+            border-left: 4px solid #38bdf8;
+            padding-left: 15px;
+        }
+
+        .privacy-block p {
+            font-size: 17px;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .privacy-block ul {
+            padding-left: 25px;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        .privacy-block ul li {
+            margin-bottom: 10px;
+        }
+
+        /* İletişim Butonu */
+        .contact-btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background-color: transparent;
+            color: #38bdf8;
+            border: 2px solid #38bdf8;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .contact-btn:hover {
+            background-color: #38bdf8;
+            color: #020617;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            opacity: 0.5;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            #menu { padding: 0 20px; }
+            #nav { display: none; }
+            .content-section { margin: 20px auto; padding: 30px; }
+            #privacy-hero h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+
+
+<section id="privacy-hero">
+    <h1>GİZLİLİK POLİTİKASI</h1>
+    <div class="blue-line"></div>
+    <p style="font-size: 20px; font-weight: 300; opacity: 0.8;">Verileriniz Bizimle Güvende</p>
+</section>
+
+<div class="content-section">
+    <div class="privacy-block">
+        <h2>1. Bilgilerin Toplanması</h2>
+        <p>VADI Air Systems olarak, sitemizi ziyaret ettiğinizde veya alışveriş yaptığınızda belirli bilgileri topluyoruz. Bu bilgiler, size daha iyi bir havacılık deneyimi sunmak ve siparişlerinizi sorunsuz ulaştırmak için gereklidir.</p>
+        <ul>
+            <li>İletişim bilgileri (E-posta)</li>
+            <li>Teslimat ve fatura adresi</li>
+            <li>Çerezler (Cookies) aracılığıyla toplanan kullanım verileri</li>
+        </ul>
+    </div>
+
+    <div class="privacy-block">
+        <h2>2. Bilgilerin Kullanımı</h2>
+        <p>Topladığımız verileri şu amaçlarla kullanıyoruz:</p>
+        <ul>
+            <li>Siparişlerinizin işleme alınması ve figürlerinizin kargolanması</li>
+            <li>Milli Teknoloji projelerimiz hakkında bilgilendirme yapılması</li>
+            <li>Müşteri destek taleplerinizin yanıtlanması</li>
+            <li>Sitemizin performansının ve kullanıcı deneyiminin iyileştirilmesi</li>
+        </ul>
+    </div>
+
+    <div class="privacy-block">
+        <h2>3. Bilgi Güvenliği</h2>
+        <p>Kişisel verileriniz, yetkisiz erişime veya ifşaya karşı korunması için en yüksek endüstri standartlarında şifrelenmektedir. Ödeme bilgileriniz (Kredi kartı vb.) doğrudan güvenli banka altyapısı üzerinden işlenir, sunucularımızda saklanmaz.</p>
+    </div>
+
+    <div class="privacy-block">
+        <h2>4. Çerez Politikası</h2>
+        <p>Web sitemiz, size özel tercihlerinizi hatırlamak ve site trafiğini analiz etmek için çerezler kullanmaktadır. Çerez ayarlarınızı tarayıcı seçeneklerinizden her zaman yönetebilirsiniz.</p>
+    </div>
+
+    <div class="privacy-block" style="border-top: 1px solid #1e293b; padding-top: 40px; margin-top: 50px; text-align: center;">
+        <p style="margin-bottom: 5px;">Gizlilik politikamız hakkında daha fazla sorunuz mu var?</p>
+        <a href="Denemeiletisim.html" class="contact-btn">
+            Bize Ulaşın
+        </a>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025 VADI Air Force | Tüm Hakları Saklıdır.</p>
+</footer>
+
+<script>
+    // Sepet Sayısını Güncelleyen Fonksiyon (LocalStorage)
+    function updateGlobalBadge() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const badge = document.getElementById('global-cart-count');
+        if (badge) {
+            badge.innerText = cart.length;
+            badge.style.display = cart.length > 0 ? 'inline-block' : 'none';
+        }
+    }
+
+    // Sayfa yüklendiğinde ve depolama değiştiğinde çalıştır
+    window.onload = updateGlobalBadge;
+    window.addEventListener('storage', updateGlobalBadge);
+</script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // ?v=... eklentisi tarayıcı önbellek (cache) takılmalarını engeller
+            fetch('../navbar.html?v=' + new Date().getTime())
+                .then(response => {
+                    if (!response.ok) throw new Error('navbar.html yüklenemedi');
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('navbar-placeholder').innerHTML = data;
+                })
+                .catch(error => console.error('Hata:', error));
+        });
+    </script>
+</body>
+</html>

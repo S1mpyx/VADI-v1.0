@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayarlar - Profil & Güvenlik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        .sidebar-item {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .sidebar-item:hover {
+            background-color: rgba(56, 189, 248, 0.1);
+        }
+        .sidebar-item.active {
+            border-right: 4px solid #38bdf8;
+            background-color: rgba(56, 189, 248, 0.05);
+            color: #38bdf8;
+        }
+        input, select, textarea {
+            outline: none;
+            transition: all 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #38bdf8 !important;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+        }
+        
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.95);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .section-fade {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 22px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #334155;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: #38bdf8; }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        .toast-notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            z-index: 1000;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 15px -3px rgba(56, 189, 248, 0.3);
+        }
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        input.error {
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+        }
+
+        .password-container {
+            position: relative;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .password-toggle:hover {
+            color: #38bdf8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Kaydedildi Bildirimi -->
+    <div id="save-toast" class="toast-notification flex items-center gap-2">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Yapılan değişiklikler kaydedildi</span>
+    </div>
+
+    <!-- 1. ADIM: TELEFON EKLEME MODALİ -->
+    <div id="phone-setup-modal" class="modal-overlay">
+        <div class="bg-[#1e293b] p-8 rounded-3xl border border-slate-700 shadow-2xl max-w-md w-full text-center space-y-6">
+            <div class="w-16 h-16 bg-sky-500/20 rounded-full flex items-center justify-center mx-auto text-sky-400 text-2xl">
+                <i class="fa-solid fa-phone"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-xl font-bold">Telefon Numarası Ekle</h3>
+                <p class="text-slate-400 text-sm">Doğrulama işlemleri için telefon numaranızı ekleyiniz.</p>
+            </div>
+            
+            <div class="flex gap-2">
+                <select id="country-code" onchange="updatePhonePlaceholder()" class="bg-slate-800 border border-slate-700 rounded-xl px-2 py-3 text-sm focus:ring-1 focus:ring-sky-500 text-white">
+                    <option value="+90">TR +90</option>
+                    <option value="+1">US +1</option>
+                    <option value="+44">UK +44</option>
+                    <option value="+49">DE +49</option>
+                </select>
+                <input type="tel" id="setup-phone-input" placeholder="5XX XXX XX XX" maxlength="15" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-lg tracking-wider text-white">
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="closeModal('phone-setup-modal')" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 font-medium transition-all text-slate-300">İptal</button>
+                <button onclick="sendVerificationToNewPhone()" class="flex-1 py-3 rounded-xl bg-sky-500 hover:bg-sky-600 font-bold transition-all text-white">Kod Gönder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. ADIM: YÖNTEM SEÇİM MODALİ -->
+    <div id="method-selection-modal" class="modal-overlay">
+        <div class="bg-[#1e293b] p-8 rounded-3xl border border-slate-700 shadow-2xl max-w-md w-full text-center space-y-6">
+            <div class="w-16 h-16 bg-sky-500/20 rounded-full flex items-center justify-center mx-auto text-sky-400 text-2xl">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-xl font-bold">Doğrulama Yöntemi</h3>
+                <p class="text-slate-400 text-sm">İşleme devam etmek için bir yöntem seçiniz.</p>
+            </div>
+            <div class="grid gap-3">
+                <button onclick="sendCodeTo('email')" class="group flex items-center gap-4 p-4 rounded-2xl bg-slate-800 border border-slate-700 hover:border-sky-500 transition-all text-left">
+                    <div class="w-10 h-10 rounded-xl bg-slate-700 flex items-center justify-center text-sky-400 group-hover:bg-sky-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm">E-posta</div>
+                        <div id="mini-email-display" class="text-xs text-slate-500">...</div>
+                    </div>
+                </button>
+                <button id="phone-method-btn" onclick="sendCodeTo('phone')" class="group flex items-center gap-4 p-4 rounded-2xl bg-slate-800 border border-slate-700 hover:border-sky-500 transition-all text-left">
+                    <div class="w-10 h-10 rounded-xl bg-slate-700 flex items-center justify-center text-green-400 group-hover:bg-green-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-comment-sms"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm">SMS</div>
+                        <div id="mini-phone-display" class="text-xs text-slate-500">...</div>
+                    </div>
+                </button>
+            </div>
+            <button onclick="closeModal('method-selection-modal')" class="w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 font-medium transition-all text-slate-300">İptal</button>
+        </div>
+    </div>
+
+    <!-- 3. ADIM: OTP GİRİŞ MODALİ -->
+    <div id="otp-modal" class="modal-overlay">
+        <div class="bg-[#1e293b] p-8 rounded-3xl border border-slate-700 shadow-2xl max-w-md w-full text-center space-y-6">
+            <div id="otp-icon" class="w-16 h-16 bg-sky-500/20 rounded-full flex items-center justify-center mx-auto text-sky-400 text-2xl">
+                <i class="fa-solid fa-key"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 id="otp-title" class="text-xl font-bold">Doğrulama Kodu</h3>
+                <p id="otp-desc" class="text-slate-400 text-sm">Gönderilen 6 haneli kodu giriniz.</p>
+            </div>
+            <div class="py-2 space-y-3">
+                <input type="text" id="otp-input" maxlength="6" placeholder="000000" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl px-6 py-4 text-center text-2xl font-mono tracking-[0.5em] focus:border-sky-400 transition-all text-white">
+                <button onclick="resendCode()" class="text-xs text-sky-400 hover:text-sky-300 transition-colors font-medium">Kodu Tekrar Gönder</button>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="cancelVerification()" class="flex-1 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 font-medium transition-all text-slate-300">İptal</button>
+                <button onclick="verifyOTP()" class="flex-1 py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 font-bold transition-all text-white shadow-lg shadow-sky-500/20">Doğrula</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. ADIM: YENİ ŞİFRE BELİRLEME MODALİ -->
+    <div id="new-password-modal" class="modal-overlay">
+        <div class="bg-[#1e293b] p-8 rounded-3xl border border-slate-700 shadow-2xl max-w-md w-full text-center space-y-6">
+            <div class="w-16 h-16 bg-sky-500/20 rounded-full flex items-center justify-center mx-auto text-sky-400 text-2xl">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-xl font-bold">Yeni Şifre Belirle</h3>
+                <p class="text-slate-400 text-sm">Lütfen yeni şifrenizi giriniz.</p>
+            </div>
+            <div class="space-y-4 text-left">
+                <div class="space-y-2">
+                    <label class="text-xs font-medium text-slate-400 uppercase">Yeni Şifre</label>
+                    <div class="password-container">
+                        <input type="password" id="new-password-input" class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl px-6 py-4 text-white pr-12">
+                        <i class="fa-solid fa-eye password-toggle" onclick="togglePasswordVisibility('new-password-input', this)"></i>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-xs font-medium text-slate-400 uppercase">Yeni Şifre (Tekrar)</label>
+                    <div class="password-container">
+                        <input type="password" id="new-password-confirm-input" class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl px-6 py-4 text-white pr-12">
+                        <i class="fa-solid fa-eye password-toggle" onclick="togglePasswordVisibility('new-password-confirm-input', this)"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="closeModal('new-password-modal')" class="flex-1 py-4 rounded-2xl bg-slate-800 hover:bg-slate-700 font-medium transition-all text-slate-300">Vazgeç</button>
+                <button onclick="confirmNewPassword()" class="flex-1 py-4 rounded-2xl bg-sky-500 hover:bg-sky-600 font-bold transition-all text-white shadow-lg shadow-sky-500/20">Onayla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ana Panel -->
+    <div class="w-full max-w-6xl h-[85vh] bg-[#1e293b] rounded-3xl shadow-2xl flex overflow-hidden border border-slate-700">
+        <!-- Sol Menü -->
+        <aside class="w-1/4 border-r border-slate-700 flex flex-col">
+            <div class="p-6 border-b border-slate-700">
+                <h2 class="text-xl font-bold flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-sky-400"></span>ayarlar</h2>
+            </div>
+            <nav class="flex-1 py-4 overflow-y-auto">
+                <div id="nav-profile" onclick="showPage('profile')" class="sidebar-item active flex items-center gap-4 px-8 py-4">
+                    <i class="fa-solid fa-user text-sky-400"></i><span>Profil</span>
+                </div>
+                <div id="nav-security" onclick="showPage('security')" class="sidebar-item flex items-center gap-4 px-8 py-4 text-slate-400">
+                    <i class="fa-solid fa-shield-halved"></i><span>Güvenlik</span>
+                </div>
+                <div id="nav-language" onclick="showPage('language')" class="sidebar-item flex items-center gap-4 px-8 py-4 text-slate-400">
+                    <i class="fa-solid fa-language"></i><span>Dil Ayarları</span>
+                </div>
+                <div id="nav-history" onclick="showPage('history')" class="sidebar-item flex items-center gap-4 px-8 py-4 text-slate-400">
+                    <i class="fa-solid fa-bag-shopping"></i><span>Alışveriş Geçmişi</span>
+                </div>
+                <div id="nav-notifications" onclick="showPage('notifications')" class="sidebar-item flex items-center gap-4 px-8 py-4 text-slate-400">
+                    <i class="fa-solid fa-bell"></i><span>Bildirimler</span>
+                </div>
+                <div id="nav-feedback" onclick="showPage('feedback')" class="sidebar-item flex items-center gap-4 px-8 py-4 text-slate-400">
+                    <i class="fa-solid fa-comment-dots"></i><span>Geri Bildirim</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Sağ İçerik Alanı -->
+        <main class="flex-1 flex flex-col overflow-y-auto bg-slate-900/50">
+            <header id="page-header" class="px-10 py-6 border-b border-slate-700 bg-[#1e293b] sticky top-0 z-10 text-2xl font-semibold text-white">Profil Ayarları</header>
+
+            <div id="content-area" class="p-10">
+                <!-- Profil Sayfası -->
+                <div id="profile-page" class="section-fade space-y-12">
+                    <div class="flex flex-col items-center text-center space-y-4">
+                        <div class="w-32 h-32 bg-slate-800 rounded-2xl border-2 border-slate-700 flex items-center justify-center overflow-hidden shadow-lg transition-all hover:border-sky-400 cursor-pointer relative group">
+                             <i class="fa-solid fa-user-tie text-5xl text-slate-500"></i>
+                        </div>
+                        <div>
+                            <h3 id="display-name" class="text-xl font-bold uppercase text-white">KULLANICI SOYADI</h3>
+                            <p id="display-username" class="text-slate-500 text-sm">@kullanici_1</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div class="grid grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-slate-400">Adınız</label>
+                                <input type="text" id="input-fname" value="Kullanıcı" oninput="this.value = this.value.replace(/[0-9]/g, '')" class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl px-6 py-4 transition-all text-white">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-slate-400">Soyadınız</label>
+                                <input type="text" id="input-lname" value="Soyadı" oninput="this.value = this.value.replace(/[0-9]/g, '')" class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl px-6 py-4 transition-all text-white">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-8">
+                            <div class="space-y-2"><label class="text-sm font-medium text-slate-400">Kullanıcı Adı</label><input type="text" id="input-username" value="kullanici_1" class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl px-6 py-4 transition-all text-white"></div>
+                            <div class="space-y-2"><label class="text-sm font-medium text-slate-400">E-posta</label><input type="email" id="input-email" value="ornek@mail.com" class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl px-6 py-4 transition-all text-white"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Güvenlik Sayfası -->
+                <div id="security-page" class="hidden section-fade space-y-12">
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-500/10 flex items-center justify-center text-sky-400 text-2xl"><i class="fa-solid fa-lock"></i></div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Şifre Ayarları</h3>
+                                <p class="text-sm text-slate-500">Mevcut şifrenizi yönetin.</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="text-sm font-medium text-slate-400">Mevcut Şifre</label>
+                            <div class="password-container">
+                                <input type="password" id="current-password" placeholder="••••••••" class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl px-6 py-4 text-white pr-12">
+                                <i class="fa-solid fa-eye password-toggle" onclick="togglePasswordVisibility('current-password', this)"></i>
+                            </div>
+                            <button onclick="initiateSecureFlow('password')" class="text-xs text-sky-400 hover:text-sky-300 font-medium pl-1">Şifre Değiştir</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800/30 border border-slate-700/50 rounded-3xl p-6 flex items-center justify-between mt-10">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-500/10 flex items-center justify-center text-sky-400 text-xl"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white">Ekstra Doğrulama </h4>
+                                <p class="text-sm text-slate-500">Hesap güvenliğini SMS onayıyla artırın.</p>
+                            </div>
+                        </div>
+                        <input type="hidden" id="input-phone" value="">
+                        <label class="switch"><input type="checkbox" id="2fa-toggle" onchange="toggleTwoFactor(this)"><span class="slider"></span></label>
+                    </div>
+                </div>
+
+                <!-- Dil Ayarları Sayfası -->
+                <div id="language-page" class="hidden section-fade space-y-12">
+                    <div class="bg-slate-800/30 border border-slate-700 rounded-3xl p-8 space-y-8">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-500/10 flex items-center justify-center text-sky-400 text-2xl"><i class="fa-solid fa-language"></i></div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Dil Seçenekleri</h3>
+                                <p class="text-sm text-slate-500">Uygulama arayüz dilini buradan değiştirebilirsiniz.</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-slate-400">Tercih Edilen Dil</label>
+                            <select id="input-language" class="w-full bg-slate-900 border border-slate-700 rounded-2xl px-6 py-4 transition-all text-white appearance-none cursor-pointer hover:border-sky-500">
+                                <option value="tr">Türkçe</option>
+                                <option value="en">İngilizce</option>
+                                <option value="de">Almanca</option>
+                                <option value="es">İspanyolca</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alışveriş Geçmişi Sayfası -->
+                <div id="history-page" class="hidden section-fade space-y-8 text-white">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-bold">Son Siparişleriniz</h3>
+                        <span class="text-xs bg-slate-800 text-slate-400 px-3 py-1 rounded-full border border-slate-700">Toplam 3 İşlem</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-slate-800/40 border border-slate-700 p-5 rounded-2xl flex items-center gap-6 hover:bg-slate-800/60 transition-all">
+                            <div class="w-16 h-16 bg-slate-700 rounded-xl flex items-center justify-center text-sky-400 text-2xl"><i class="fa-solid fa-laptop"></i></div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start"><h4 class="font-bold">KAAN Figürü</h4><span class="text-sky-400 font-bold">1250 TL</span></div>
+                                <div class="text-sm text-slate-500 flex gap-4 mt-1"><span><i class="fa-regular fa-calendar-check mr-1"></i> 12 Mart 2024</span><span><i class="fa-solid fa-hashtag mr-1"></i> #ORD-8821</span></div>
+                            </div>
+                            <div class="text-right"><span class="px-3 py-1 bg-green-500/10 text-green-400 text-xs font-bold rounded-full border border-green-500/20">Tamamlandı</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bildirim Ayarları Sayfası -->
+                <div id="notifications-page" class="hidden section-fade space-y-8">
+                    <div class="grid gap-6">
+                        <div class="bg-slate-800/30 border border-slate-700 rounded-3xl p-6 space-y-6">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-400 text-lg"><i class="fa-solid fa-envelope"></i></div>
+                                    <h4 class="font-bold text-lg text-white">E-posta Bildirimleri</h4>
+                                </div>
+                                <label class="switch"><input type="checkbox" id="notif-email-main" onchange="toggleChildSwitches('notif-email-main', ['notif-promo', 'notif-order'])" checked><span class="slider"></span></label>
+                            </div>
+                            <div class="grid gap-4 pl-14">
+                                <div class="flex items-center justify-between text-sm"><span class="text-slate-300">Yeni Kampanyalar ve Fırsatlar</span><label class="switch"><input type="checkbox" id="notif-promo" checked><span class="slider"></span></label></div>
+                                <div class="flex items-center justify-between text-sm"><span class="text-slate-300">Sipariş Durum Güncellemeleri</span><label class="switch"><input type="checkbox" id="notif-order" checked><span class="slider"></span></label></div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-800/30 border border-slate-700 rounded-3xl p-6 space-y-6">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center text-green-400 text-lg"><i class="fa-solid fa-comment-sms"></i></div>
+                                    <h4 class="font-bold text-lg text-white">SMS Bildirimleri</h4>
+                                </div>
+                                <label class="switch"><input type="checkbox" id="notif-sms-main" onchange="toggleChildSwitches('notif-sms-main', ['notif-sms-promo', 'notif-sms-order'])"><span class="slider"></span></label>
+                            </div>
+                            <div class="grid gap-4 pl-14">
+                                <div class="flex items-center justify-between text-sm"><span class="text-slate-300">Yeni Kampanyalar ve Fırsatlar</span><label class="switch"><input type="checkbox" id="notif-sms-promo"><span class="slider"></span></label></div>
+                                <div class="flex items-center justify-between text-sm"><span class="text-slate-300">Sipariş Durum Güncellemeleri</span><label class="switch"><input type="checkbox" id="notif-sms-order"><span class="slider"></span></label></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Geri Bildirim Sayfası -->
+                <div id="feedback-page" class="hidden section-fade space-y-8">
+                    <div class="max-w-2xl">
+                        <!-- Başlık Alanı -->
+                        <div class="mb-2">
+                             <h3 id="feedback-title" class="text-xl font-bold text-white">Bize Ulaşın</h3>
+                             <button id="feedback-back-btn" onclick="resetFeedbackForm()" class="hidden text-sky-400 hover:text-sky-300 font-bold text-xl flex items-center gap-2">
+                                <i class="fa-solid fa-chevron-left"></i> Geri
+                             </button>
+                        </div>
+
+                        <form id="feedback-form" class="space-y-6">
+                            <!-- Konu Seçenekleri -->
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-slate-400">Geri Bildirim Konusu</label>
+                                <select id="feedback-topic" class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl px-6 py-4 transition-all text-white appearance-none cursor-pointer hover:border-sky-500">
+                                    <option value="kargo">Kargo Gecikmesi</option>
+                                    <option value="hesap">Hesap Silme</option>
+                                    <option value="iptal">Sipariş İptali</option>
+                                    <option value="diger" selected>Diğer</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-slate-400">Detaylar</label>
+                                <textarea id="feedback-message" rows="5" placeholder="Detayları buraya yazınız..." class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl px-6 py-4 text-white resize-none"></textarea>
+                            </div>
+                            <button type="button" onclick="submitFeedback()" class="w-full py-4 bg-sky-500 hover:bg-sky-600 rounded-2xl font-bold text-white transition-all shadow-lg shadow-sky-500/10 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Geri Bildirimi Gönder
+                            </button>
+                        </form>
+                        
+                        <div id="feedback-success" class="hidden flex flex-col items-center justify-center py-12 space-y-6 text-center">
+                            <div class="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center text-green-400 text-3xl shadow-lg shadow-green-500/10"><i class="fa-solid fa-check-double"></i></div>
+                            <div class="space-y-2">
+                                <h4 class="text-xl font-bold text-white">Teşekkürler!</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Geri bildiriminiz incelenecektir.<br>E-posta üzerinden bildirim alacaksınız.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="save-buttons-area" class="flex justify-end gap-4 mt-12 pt-8 border-t border-slate-800">
+                    <button type="button" onclick="cancelChanges()" class="px-8 py-3 rounded-2xl text-slate-300 hover:bg-slate-800 transition-all">İptal Et</button>
+                    <button type="button" onclick="initiateSecureFlow('save')" class="px-8 py-3 bg-sky-500 hover:bg-sky-600 rounded-2xl font-bold shadow-lg transition-all text-white">Kaydet</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let initialData = {};
+        let activeFlow = ""; 
+        let selectedMethod = ""; 
+        let tempPhone = "";
+
+        const pages = {
+            profile: document.getElementById('profile-page'),
+            security: document.getElementById('security-page'),
+            language: document.getElementById('language-page'),
+            history: document.getElementById('history-page'),
+            notifications: document.getElementById('notifications-page'),
+            feedback: document.getElementById('feedback-page')
+        };
+        
+        const saveButtonsArea = document.getElementById('save-buttons-area');
+        const pageHeader = document.getElementById('page-header');
+        
+        const navItems = {
+            profile: document.getElementById('nav-profile'),
+            security: document.getElementById('nav-security'),
+            language: document.getElementById('nav-language'),
+            history: document.getElementById('nav-history'),
+            notifications: document.getElementById('nav-notifications'),
+            feedback: document.getElementById('nav-feedback')
+        };
+
+        const inputs = {
+            fname: document.getElementById('input-fname'),
+            lname: document.getElementById('input-lname'),
+            username: document.getElementById('input-username'),
+            email: document.getElementById('input-email'),
+            language: document.getElementById('input-language'),
+            phone: document.getElementById('input-phone'),
+            twoFactor: document.getElementById('2fa-toggle'),
+            notifEmail: document.getElementById('notif-email-main'),
+            notifPromo: document.getElementById('notif-promo'),
+            notifOrder: document.getElementById('notif-order'),
+            notifSms: document.getElementById('notif-sms-main'),
+            notifSmsPromo: document.getElementById('notif-sms-promo'),
+            notifSmsOrder: document.getElementById('notif-sms-order')
+        };
+
+        function toggleChildSwitches(parentId, childIds) {
+            const parent = document.getElementById(parentId);
+            if (!parent.checked) childIds.forEach(id => { document.getElementById(id).checked = false; });
+        }
+
+        function updatePhonePlaceholder() {
+            const country = document.getElementById('country-code').value;
+            const phoneInput = document.getElementById('setup-phone-input');
+            phoneInput.value = ""; 
+            if (country === '+90') { phoneInput.placeholder = "5XX XXX XX XX"; phoneInput.maxLength = 13; } 
+            else if (country === '+1') { phoneInput.placeholder = "XXX XXX XXXX"; phoneInput.maxLength = 12; } 
+            else { phoneInput.placeholder = "XXXXXXXXXXX"; phoneInput.maxLength = 15; }
+        }
+
+        document.getElementById('setup-phone-input').addEventListener('input', function (e) {
+            const country = document.getElementById('country-code').value;
+            let val = e.target.value.replace(/\D/g, '');
+            if (country === '+90') {
+                let x = val.match(/(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
+                e.target.value = !x[2] ? x[1] : x[1] + ' ' + x[2] + (x[3] ? ' ' + x[3] : '') + (x[4] ? ' ' + x[4] : '');
+            } else if (country === '+1') {
+                let x = val.match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
+                e.target.value = !x[2] ? x[1] : x[1] + ' ' + x[2] + (x[3] ? ' ' + x[3] : '');
+            } else { e.target.value = val; }
+        });
+
+        function showPage(pageName) {
+            Object.values(pages).forEach(p => p.classList.add('hidden'));
+            Object.values(navItems).forEach(el => el.classList.remove('active', 'text-sky-400'));
+            pages[pageName].classList.remove('hidden');
+            navItems[pageName].classList.add('active', 'text-sky-400');
+            if (pageName === 'profile') pageHeader.innerText = "Profil Ayarları";
+            if (pageName === 'security') pageHeader.innerText = "Güvenlik & Şifre";
+            if (pageName === 'language') pageHeader.innerText = "Dil Ayarları";
+            if (pageName === 'history') pageHeader.innerText = "Alışveriş Geçmişi";
+            if (pageName === 'notifications') pageHeader.innerText = "Bildirim Ayarları";
+            if (pageName === 'feedback') {
+                pageHeader.innerText = "Geri Bildirim";
+                resetFeedbackForm(); // Sayfaya girildiğinde temizle
+            }
+            if (pageName === 'history' || pageName === 'feedback') saveButtonsArea.classList.add('hidden');
+            else saveButtonsArea.classList.remove('hidden');
+        }
+
+        function submitFeedback() {
+            const message = document.getElementById('feedback-message').value;
+            if (message.trim().length < 5) {
+                showToast("Lütfen detayları belirtiniz.");
+                return;
+            }
+            document.getElementById('feedback-form').classList.add('hidden');
+            document.getElementById('feedback-success').classList.remove('hidden');
+            
+            // Başlığı butonla değiştir
+            document.getElementById('feedback-title').classList.add('hidden');
+            document.getElementById('feedback-back-btn').classList.remove('hidden');
+        }
+
+        function resetFeedbackForm() {
+            // Formu eski haline getir
+            document.getElementById('feedback-form').classList.remove('hidden');
+            document.getElementById('feedback-success').classList.add('hidden');
+            document.getElementById('feedback-title').classList.remove('hidden');
+            document.getElementById('feedback-back-btn').classList.add('hidden');
+            
+            // Verileri temizle
+            document.getElementById('feedback-message').value = "";
+            document.getElementById('feedback-topic').value = "diger";
+        }
+
+        function initiateSecureFlow(type) {
+            activeFlow = type;
+            const phone = inputs.phone.value;
+            const email = inputs.email.value;
+
+            if (type === 'save') { saveChanges(); return; }
+
+            if (type === 'password' && inputs.twoFactor.checked) {
+                document.getElementById('mini-email-display').innerText = maskString(email);
+                document.getElementById('mini-phone-display').innerText = maskString(phone);
+                document.getElementById('method-selection-modal').style.display = 'flex';
+            } else {
+                sendCodeTo('email');
+            }
+        }
+
+        function toggleTwoFactor(checkbox) {
+            if (checkbox.checked) {
+                activeFlow = '2fa';
+                document.getElementById('setup-phone-input').value = "";
+                document.getElementById('phone-setup-modal').style.display = 'flex';
+                checkbox.checked = false; 
+            } else {
+                inputs.phone.value = "";
+                showToast("Ekstra doğrulama devre dışı bırakıldı");
+            }
+        }
+
+        function sendVerificationToNewPhone() {
+            const code = document.getElementById('country-code').value;
+            const phone = document.getElementById('setup-phone-input').value;
+            if (phone.length < 8) { showToast("Lütfen geçerli bir numara giriniz"); return; }
+            tempPhone = code + " " + phone;
+            document.getElementById('phone-setup-modal').style.display = 'none';
+            sendCodeTo('phone');
+        }
+
+        function sendCodeTo(method) {
+            selectedMethod = method;
+            closeModal('method-selection-modal');
+            document.getElementById('otp-modal').style.display = 'flex';
+        }
+        
+        function resendCode() {
+            document.getElementById('otp-input').value = "";
+            showToast("Yeni doğrulama kodu gönderildi");
+        }
+
+        function verifyOTP() {
+            const val = document.getElementById('otp-input').value;
+            if (val.length === 6) {
+                closeModal('otp-modal');
+                if (activeFlow === 'password') document.getElementById('new-password-modal').style.display = 'flex';
+                else if (activeFlow === '2fa') {
+                    if (tempPhone) inputs.phone.value = tempPhone;
+                    inputs.twoFactor.checked = true;
+                    showToast("Ekstra doğrulama aktif edildi");
+                }
+                document.getElementById('otp-input').value = "";
+            } else showToast("Lütfen 6 haneli kodu giriniz.");
+        }
+
+        function togglePasswordVisibility(inputId, toggleIcon) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                toggleIcon.classList.remove('fa-eye'); toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash'); toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        function confirmNewPassword() {
+            const newPass = document.getElementById('new-password-input');
+            const newPassConfirm = document.getElementById('new-password-confirm-input');
+            newPass.classList.remove('error'); newPassConfirm.classList.remove('error');
+            if (!newPass.value.trim() || !newPassConfirm.value.trim()) {
+                if(!newPass.value.trim()) newPass.classList.add('error');
+                if(!newPassConfirm.value.trim()) newPassConfirm.classList.add('error');
+                return;
+            }
+            if (newPass.value !== newPassConfirm.value) { newPassConfirm.classList.add('error'); return; }
+            closeModal('new-password-modal');
+            showToast("Yeni şifreniz onaylanmıştır");
+            newPass.value = ""; newPassConfirm.value = "";
+            document.getElementById('current-password').value = "";
+        }
+
+        function cancelVerification() { closeModal('otp-modal'); if (activeFlow === '2fa') inputs.twoFactor.checked = false; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        function maskString(str) {
+            if (!str) return "";
+            if (str.includes('@')) {
+                const [p1, p2] = str.split('@');
+                return p1.substring(0,2) + "***@" + p2;
+            }
+            return str.substring(0,str.length - 4) + "****";
+        }
+
+        function storeInitialData() {
+            initialData = {
+                fname: inputs.fname.value,
+                lname: inputs.lname.value,
+                username: inputs.username.value,
+                email: inputs.email.value,
+                language: inputs.language.value,
+                phone: inputs.phone.value,
+                twoFactor: inputs.twoFactor.checked,
+                notifEmail: inputs.notifEmail.checked,
+                notifPromo: inputs.notifPromo.checked,
+                notifOrder: inputs.notifOrder.checked,
+                notifSms: inputs.notifSms.checked,
+                notifSmsPromo: inputs.notifSmsPromo.checked,
+                notifSmsOrder: inputs.notifSmsOrder.checked
+            };
+        }
+
+        function showToast(customMessage = null) {
+            const toast = document.getElementById('save-toast');
+            const messageSpan = document.getElementById('toast-message');
+            messageSpan.innerText = customMessage || "Yapılan değişiklikler kaydedildi";
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function saveChanges() {
+            storeInitialData();
+            document.getElementById('display-name').innerText = (inputs.fname.value + " " + inputs.lname.value).toUpperCase();
+            document.getElementById('display-username').innerText = "@" + inputs.username.value;
+            showToast();
+        }
+
+        function cancelChanges() {
+            Object.keys(initialData).forEach(key => {
+                if (inputs[key].type === 'checkbox') inputs[key].checked = initialData[key];
+                else inputs[key].value = initialData[key];
+            });
+            window.location.href = "../index.html";
+           alert("işlemleriniz iptal edilmiştir");
+        }
+
+        window.onload = storeInitialData;
+    </script>
+</body>
+</html>

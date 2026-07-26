@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Mevcut CSS'inin aynısı (Tutarlılık için) */
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background:#020617; color:white; line-height: 1.6; }
+        
+     
+
+        /* Hizmetler Hero Bölümü */
+        #services-hero {
+            height: 50vh;
+            color:#38bdf8;
+            background: linear-gradient(to bottom, rgba(2,6,23,0.7), #020617), url('https://images.unsplash.com/photo-1460186136353-977e9d6085a1?auto=format&fit=crop&q=80') center/cover;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+        }
+
+        .blue-line { width: 80px; height: 4px; background: #38bdf8; margin: 20px 0; }
+
+        /* Hizmet Kartları Yapısı */
+        .services-grid {
+            max-width: 1200px;
+            margin: -50px auto 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .service-card {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            padding: 40px;
+            border-radius: 12px;
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #38bdf8;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.1);
+        }
+
+        .service-card i {
+            font-size: 40px;
+            color: #38bdf8;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #f8fafc;
+        }
+
+        .service-card p {
+            color: #94a3b8;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            font-size: 12px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+
+
+<section id="services-hero">
+    <span style="letter-spacing: 5px; color: #38bdf8;">NE YAPIYORUZ?</span>
+    <h1 style="font-size: 45px; margin-top: 10px;">FAALİYET ALANLARIMIZ</h1>
+    <div class="blue-line"></div>
+</section>
+
+<div class="services-grid">
+    <div class="service-card">
+        <div class="tag">AR-GE</div>
+        <h3>İHA Tasarım & Üretim</h3>
+        <p>Özgün gövde tasarımları ve aerodinamik analizlerle, görev odaklı İnsansız Hava Araçları geliştiriyoruz.</p>
+    </div>
+
+    <div class="service-card">
+        <div class="tag">YAZILIM</div>
+        <h3>Otopilot Sistemleri</h3>
+        <p>Yapay zeka destekli, tam otonom uçuş algoritmaları ve sürü (swarm) yetenekli kontrol yazılımları hazırlıyoruz.</p>
+    </div>
+
+    <div class="service-card">
+        <div class="tag">ANALİZ</div>
+        <h3>Aviyonik Sistemler</h3>
+        <p>Hava araçları için kritik öneme sahip haberleşme, seyrüsefer ve görüntüleme sistemlerini entegre ediyoruz.</p>
+    </div>
+
+    <div class="service-card">
+        <div class="tag">EĞİTİM</div>
+        <h3>Simülasyon Teknolojileri</h3>
+        <p>Pilot eğitimleri ve görev senaryoları için yüksek sadakatli dijital uçuş simülasyonları geliştiriyoruz.</p>
+    </div>
+
+    <div class="service-card">
+        <div class="tag">ÜRETİM</div>
+        <h3>Sistem Entegrasyonu</h3>
+        <p>Alt sistemlerin ve faydalı yüklerin yapısal montajını yaparak, platformları görev ihtiyaçlarına göre operasyonel hale getiriyoruz.</p>
+    </div>
+
+    <div class="service-card">
+    <div class="tag">TEDARİK</div>
+    <h3>Taktik & Savunma Donanımları</h3>
+    <p>Gelişmiş HUD (Head-Up Display) sistemleri, KBRN uyumlu gaz maskeleri ve operasyonel koruyucu ekipmanların uluslararası standartlarda tedariğini sağlıyoruz.</p>
+    </div>
+</div>
+
+</body>
+ <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // ?v=... eklentisi tarayıcı önbellek (cache) takılmalarını engeller
+            fetch('../navbar.html?v=' + new Date().getTime())
+                .then(response => {
+                    if (!response.ok) throw new Error('navbar.html yüklenemedi');
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('navbar-placeholder').innerHTML = data;
+                })
+                .catch(error => console.error('Hata:', error));
+        });
+    </script>
+</html>
+script src="../cart-system.js"></script>

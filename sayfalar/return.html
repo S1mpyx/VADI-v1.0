@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teslimat ve İade - Havacılık ve Teknoloji</title>
+    <style>
+        /* Tasarım Çizgisi Ayarları */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #020617;
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+      
+
+        /* Sepet Badge */
+        .cart-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-badge {
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            border: 2px solid #001f36;
+            display: none;
+        }
+
+        /* Hero Bölümü */
+        #delivery-hero {
+            height: 50vh;
+            background: linear-gradient(to bottom, rgba(2,6,23,0.6), #020617), url('arkaplan.png') center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        #delivery-hero h1 {
+            font-size: 40px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .blue-line {
+            width: 80px;
+            height: 4px;
+            background: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        /* İçerik Bölümü */
+        .content-section {
+            max-width: 1000px;
+            margin: -80px auto 50px;
+            background: #0f172a;
+            padding: 60px;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid #1e293b;
+        }
+
+        .info-block {
+            margin-bottom: 35px;
+        }
+
+        .info-block h2 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+            font-size: 22px;
+            border-left: 4px solid #38bdf8;
+            padding-left: 15px;
+            text-transform: uppercase;
+        }
+
+        .info-block p, .info-block li {
+            font-size: 16px;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        .info-block ul {
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        /* İletişim Butonu */
+        .contact-btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background-color: transparent;
+            color: #38bdf8;
+            border: 2px solid #38bdf8;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .contact-btn:hover {
+            background-color: #38bdf8;
+            color: #020617;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            opacity: 0.5;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            #menu { padding: 0 20px; }
+            #nav { display: none; }
+            .content-section { margin: 20px auto; padding: 30px; }
+            #delivery-hero h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="navbar-placeholder"></div>
+
+<section id="delivery-hero">
+    <h1>TESLİMAT VE İADE</h1>
+    <div class="blue-line"></div>
+    <p style="font-size: 18px; opacity: 0.8;">Hassas Gönderim, Güvenli İade Süreci</p>
+</section>
+
+<div class="content-section">
+    <div class="info-block">
+        <h2>1. Teslimat Süreci</h2>
+        <p>VADI Air Systems üzerinden verdiğiniz siparişler, yüksek hassasiyete sahip koleksiyon parçaları olduğu için özel korumalı paketlerle hazırlanır. Siparişleriniz 1-3 iş günü içerisinde kargoya teslim edilir.</p>
+        <ul>
+            <li>Türkiye'nin her yerine sigortalı gönderim yapılmaktadır.</li>
+            <li>Kargo takip numaranız, paketiniz yola çıktığında e-posta yoluyla iletilir.</li>
+            <li>Hafta sonu ve resmi tatil günlerinde verilen siparişler takip eden ilk iş gününde işleme alınır.</li>
+        </ul>
+    </div>
+
+    <div class="info-block">
+        <h2>2. Hasarlı Ürün Bildirimi</h2>
+        <p>Figür ve maketlerimiz hassas parçalardır. Kargo teslimatı sırasında pakette dışarıdan görülen bir hasar, ezilme veya ıslaklık varsa lütfen kargo görevlisine **Hasar Tespit Tutanağı** tutturunuz. Tutanak tutulmayan "hasarlı teslimat" talepleri şirketimizce karşılanamamaktadır.</p>
+    </div>
+
+    <div class="info-block">
+        <h2>3. İade ve Değişim Koşulları</h2>
+        <p>Müşteri memnuniyeti bizim için önceliklidir. Teslim aldığınız ürünü, ambalajını açmadan ve ürüne zarar vermeden 14 gün içerisinde iade edebilirsiniz.</p>
+        <ul>
+            <li>İade edilecek ürünün koruma bandının sökülmemiş olması gerekmektedir.</li>
+            <li>Montajı yapılmış, boyanmış veya kişiselleştirilmiş maketlerin iadesi kabul edilmez.</li>
+            <li>İade gönderilerinde kargo ücreti, kusurlu ürünler dışında ALICI'ya aittir.</li>
+        </ul>
+    </div>
+
+    <div class="info-block">
+        <h2>4. Ücret İadesi</h2>
+        <p>İadeniz onaylandıktan sonra, ödediğiniz tutar 7-10 iş günü içerisinde ödeme yaptığınız kredi kartına veya banka hesabınıza iade edilir. Bankaların yansıtma süreleri farklılık gösterebilir.</p>
+    </div>
+
+    <div class="info-block" style="border-top: 1px solid #1e293b; padding-top: 40px; margin-top: 50px; text-align: center;">
+        <p style="margin-bottom: 5px;">Siparişinizle ilgili bir sorun mu yaşıyorsunuz?</p>
+        <a href="Denemeiletisim.html" class="contact-btn">
+            Destek Ekibine Yazın
+        </a>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025 VADI Air Systems | Tüm Hakları Saklıdır.</p>
+</footer>
+
+<script>
+    function updateGlobalBadge() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const badge = document.getElementById('global-cart-count');
+        if (badge) {
+            badge.innerText = cart.length;
+            badge.style.display = cart.length > 0 ? 'inline-block' : 'none';
+        }
+    }
+    window.onload = updateGlobalBadge;
+    window.addEventListener('storage', updateGlobalBadge);
+</script>
+ <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // ?v=... eklentisi tarayıcı önbellek (cache) takılmalarını engeller
+            fetch('../navbar.html?v=' + new Date().getTime())
+                .then(response => {
+                    if (!response.ok) throw new Error('navbar.html yüklenemedi');
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('navbar-placeholder').innerHTML = data;
+                })
+                .catch(error => console.error('Hata:', error));
+        });
+    </script>
+</body>
+</html>

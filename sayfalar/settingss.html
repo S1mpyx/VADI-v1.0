@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VADI Air | Ayarlar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #020617; color: white; font-family: 'Inter', sans-serif; }
+        .glass-panel { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.05); }
+        .sidebar-item.active { border-right: 3px solid #38bdf8; background: rgba(56, 189, 248, 0.1); color: #38bdf8; }
+        
+        /* Bildirim kutusu stili */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #38bdf8;
+            color: #fff;
+            text-align: center;
+            border-radius: 12px;
+            padding: 16px;
+            position: fixed;
+            z-index: 100;
+            right: 30px;
+            bottom: 30px;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div id="toast" data-i18n="toastMsg">Ayarlar başarıyla kaydedildi!</div>
+
+    <div class="glass-panel w-full max-w-5xl h-[700px] rounded-3xl overflow-hidden flex shadow-2xl">
+        <div class="w-64 border-r border-white/5 p-6 flex flex-col justify-between">
+            <nav class="space-y-2">
+                <div class="sidebar-item active p-3 rounded-lg flex items-center space-x-3 cursor-pointer">
+                    <i class="fa-solid fa-user"></i>
+                    <span data-i18n="menuProfile">Profil</span>
+                </div>
+            </nav>
+            <button class="flex items-center space-x-2 text-red-400 hover:text-red-300 p-3 transition-colors">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span data-i18n="logout">Çıkış Yap</span>
+            </button>
+        </div>
+
+        <div class="flex-1 p-10 overflow-y-auto">
+            <h1 class="text-3xl font-bold mb-8" data-i18n="settingsTitle">Hesap Ayarları</h1>
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-slate-400 text-sm mb-2" data-i18n="langLabel">Dil Seçimi</label>
+                    <select id="settingsLang" class="bg-slate-900 border border-slate-700 rounded-xl p-3 w-64 outline-none focus:border-sky-500 text-white cursor-pointer">
+                        <option value="tr">Türkçe</option>
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="de">Deutsch</option>
+                        <option value="fr">Français</option>
+                    </select>
+                </div>
+                
+                <hr class="border-white/5 my-8">
+                
+                <button onclick="saveChanges()" class="bg-sky-600 hover:bg-sky-500 px-8 py-3 rounded-xl font-bold transition-all transform active:scale-95" data-i18n="saveBtn">
+                    Değişiklikleri Uygula
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // AYARLAR SAYFASI KELİME SÖZLÜĞÜ
+        const vocab = {
+            tr: { menuProfile: "Profil", logout: "Çıkış Yap", settingsTitle: "Hesap Ayarları", langLabel: "Dil Seçimi", saveBtn: "Değişiklikleri Uygula", toastMsg: "Ayarlar başarıyla kaydedildi!" },
+            en: { menuProfile: "Profile", logout: "Logout", settingsTitle: "Account Settings", langLabel: "Language Selection", saveBtn: "Apply Changes", toastMsg: "Settings saved successfully!" },
+            es: { menuProfile: "Perfil", logout: "Salir", settingsTitle: "Configuración", langLabel: "Idioma", saveBtn: "Aplicar Cambios", toastMsg: "¡Ajustes guardados!" },
+            de: { menuProfile: "Profil", logout: "Abmelden", settingsTitle: "Einstellungen", langLabel: "Sprachauswahl", saveBtn: "Änderungen Anwenden", toastMsg: "Einstellungen gespeichert!" },
+            fr: { menuProfile: "Profil", logout: "Quitter", settingsTitle: "Paramètres", langLabel: "Langue", saveBtn: "Appliquer les Changements", toastMsg: "Paramètres enregistrés!" }
+        };
+
+        // KAYDETME FONKSİYONU
+        function saveChanges() {
+            const selectedLang = document.getElementById('settingsLang').value;
+            
+            // 1. Dili tarayıcı hafızasına (LocalStorage) kaydet
+            localStorage.setItem('vadi_lang', selectedLang); 
+            
+            // 2. Mevcut sayfanın dilini anlık olarak güncelle
+            updateUI(selectedLang);
+            
+            // 3. Kullanıcıya görsel geri bildirim ver
+            showToast();
+        }
+
+        // ARAYÜZÜ GÜNCELLEME FONKSİYONU
+        function updateUI(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (vocab[lang] && vocab[lang][key]) {
+                    el.innerText = vocab[lang][key];
+                }
+            });
+            // HTML dil etiketini de güncelle
+            document.documentElement.lang = lang;
+        }
+
+        // BİLDİRİM (TOAST) GÖSTERME
+        function showToast() {
+            const toast = document.getElementById("toast");
+            toast.className = "show";
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        // SAYFA YÜKLENDİĞİNDE
+        window.onload = () => {
+            // Hafızadaki dili oku, yoksa varsayılan 'tr' yap
+            const saved = localStorage.getItem('vadi_lang') || 'tr';
+            
+            // Dropdown listesini hafızadaki dile getir
+            document.getElementById('settingsLang').value = saved;
+            
+            // Sayfadaki metinleri uygula
+            updateUI(saved);
+        };
+    </script>
+</body>
+</html>

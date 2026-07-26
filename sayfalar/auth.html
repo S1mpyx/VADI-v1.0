@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VADI Air Systems | Secure Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #020617;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: 0;
+            color: white;
+        }
+
+        /* Arka plan ışık oyunları */
+        .bg-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: move 15s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-30%, -30%); }
+            to { transform: translate(30%, 30%); }
+        }
+
+        /* Ana Cam Konteyner */
+        .glass-container {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(25px) saturate(200%);
+            -webkit-backdrop-filter: blur(25px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            width: 1000px;
+            height: 650px;
+            display: flex;
+            position: relative;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+
+        /* Kayar Panel (Overlay) */
+        .overlay-panel {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(14, 165, 233, 0.05));
+            backdrop-filter: blur(10px);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 10;
+            transition: all 0.7s cubic-bezier(0.7, 0, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .active-reg .overlay-panel {
+            transform: translateX(-100%);
+            border-left: none;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Form Alanları */
+        .form-box {
+            width: 50%;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: 0.7s ease-in-out;
+        }
+
+        .input-style {
+            background: rgba(2, 6, 23, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 16px;
+            width: 100%;
+            transition: 0.3s;
+            outline: none;
+        }
+
+        .input-style:focus {
+            border-color: #38bdf8;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+        }
+
+        .btn-glow {
+            background: #0284c7;
+            box-shadow: 0 4px 20px rgba(2, 132, 199, 0.4);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-glow:hover {
+            background: #0ea5e9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(2, 132, 199, 0.6);
+        }
+
+        /* Gizleme/Gösterme */
+        .form-register { opacity: 0; pointer-events: none; transform: scale(0.9); }
+        .form-login { opacity: 1; pointer-events: all; transform: scale(1); }
+
+        .active-reg .form-login { opacity: 0; pointer-events: none; transform: scale(0.9); }
+        .active-reg .form-register { opacity: 1; pointer-events: all; transform: scale(1); }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="fixed top-8 right-8 z-50">
+        <select onchange="updateLang(this.value)" id="langSel" class="bg-slate-900/50 backdrop-blur-md text-white text-xs border border-white/10 rounded-full px-4 py-2 outline-none hover:border-sky-500 transition-all cursor-pointer">
+            <option value="tr">TR - Türkçe</option>
+            <option value="en">EN - English</option>
+            <option value="es">ES - Español</option>
+            <option value="de">DE - Deutsch</option>
+            <option value="fr">FR - Français</option>
+        </select>
+    </div>
+
+    <div class="glass-container" id="mainBox">
+        
+        <div class="form-box form-login">
+            <h2 class="text-4xl font-bold mb-2" data-i18n="l_title">Hoş Geldiniz</h2>
+            <p class="text-slate-400 mb-8" data-i18n="l_sub">VADI Air Systems portala giriş yapın.</p>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <input type="email" class="input-style" placeholder="E-posta" required>
+                <input type="password" class="input-style" placeholder="Şifre" required>
+                <button type="submit" class="btn-glow w-full py-4 rounded-2xl font-bold text-lg mt-4" data-i18n="l_btn">Giriş Yap</button>
+            </form>
+        </div>
+
+        <div class="form-box form-register">
+            <h2 class="text-4xl font-bold mb-2" data-i18n="r_title">Hesap Oluştur</h2>
+            <p class="text-slate-400 mb-8" data-i18n="r_sub">Geleceğin havacılık ağına katılın.</p>
+            <form onsubmit="handleRegister(event)" class="space-y-4">
+                <input type="text" class="input-style" placeholder="Ad Soyad" required>
+                <input type="email" class="input-style" placeholder="E-posta" required>
+                <input type="password" class="input-style" placeholder="Şifre" required>
+                <button type="submit" class="btn-glow w-full py-4 rounded-2xl font-bold text-lg mt-4 bg-emerald-600 shadow-emerald-900/20" data-i18n="r_btn">Kayıt Ol</button>
+            </form>
+        </div>
+
+        <div class="overlay-panel">
+            <div id="side-content">
+                <h3 class="text-2xl font-bold mb-4" id="side-title" data-i18n="s_title">Yeni misiniz?</h3>
+                <p class="text-slate-300 mb-8 px-10" id="side-desc" data-i18n="s_desc">Havacılık projelerinizi yönetmek için hemen bir hesap oluşturun.</p>
+                <button onclick="toggleView()" class="border border-white/20 px-10 py-3 rounded-full hover:bg-white/10 transition-all font-semibold" id="side-btn" data-i18n="s_btn">Kayıt Ol</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dict = {
+            tr: { l_title: "Hoş Geldiniz", l_sub: "VADI Air Systems portala giriş yapın.", l_btn: "Giriş Yap", r_title: "Hesap Oluştur", r_sub: "Geleceğin havacılık ağına katılın.", r_btn: "Kayıt Ol", s_title: "Yeni misiniz?", s_desc: "Havacılık projelerinizi yönetmek için hemen bir hesap oluşturun.", s_btn: "Kayıt Ol" },
+            en: { l_title: "Welcome Back", l_sub: "Login to VADI Air Systems portal.", l_btn: "Login Now", r_title: "Create Account", r_sub: "Join the future of aviation.", r_btn: "Sign Up", s_title: "New Here?", s_desc: "Create an account to manage your aviation projects.", s_btn: "Register" },
+            es: { l_title: "Bienvenido", l_sub: "Inicie sesión en el portal.", l_btn: "Entrar", r_title: "Crear Cuenta", r_sub: "Únete al futuro.", r_btn: "Registrarse", s_title: "¿Nuevo aquí?", s_desc: "Crea una cuenta para gestionar tus proyectos.", s_btn: "Registro" },
+            de: { l_title: "Willkommen", l_sub: "Portal-Login.", l_btn: "Anmelden", r_title: "Konto erstellen", r_sub: "Treten Sie bei.", r_btn: "Registrieren", s_title: "Neu hier?", s_desc: "Erstellen Sie ein Konto.", s_btn: "Registrieren" },
+            fr: { l_title: "Bienvenue", l_sub: "Connexion au portail.", l_btn: "Se Connecter", r_title: "Créer un compte", r_sub: "Rejoignez-nous.", r_btn: "S'inscrire", s_title: "Nouveau?", s_desc: "Créez un compte pour vos projets.", s_btn: "S'inscrire" }
+        };
+
+        let isReg = false;
+        function toggleView() {
+            isReg = !isReg;
+            const main = document.getElementById('mainBox');
+            const sTitle = document.getElementById('side-title');
+            const sBtn = document.getElementById('side-btn');
+            const lang = localStorage.getItem('vadi_lang') || 'tr';
+
+            if(isReg) {
+                main.classList.add('active-reg');
+                sTitle.innerText = lang === 'tr' ? "Zaten Üye misiniz?" : "Member?";
+                sBtn.innerText = lang === 'tr' ? "Giriş Yap" : "Login";
+            } else {
+                main.classList.remove('active-reg');
+                sTitle.innerText = dict[lang].s_title;
+                sBtn.innerText = dict[lang].s_btn;
+            }
+        }
+
+        function updateLang(l) {
+            localStorage.setItem('vadi_lang', l);
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                el.innerText = dict[l][el.getAttribute('data-i18n')];
+            });
+        }
+
+        // --- GİRİŞ YAPMA FONKSİYONU ---
+        function handleLogin(event) {
+            event.preventDefault();
+            localStorage.setItem('isLoggedIn', 'true');
+            alert("VADI Portalına Giriş Yapıldı.");
+            window.location.href = 'deneme200.html';
+        }
+
+        // --- KAYIT OLMA FONKSİYONU ---
+        function handleRegister(event) {
+            event.preventDefault();
+            alert("Kayıt başarıyla oluşturuldu. Giriş yapabilirsiniz.");
+            toggleView(); // Giriş ekranına geri döndür
+        }
+
+        window.onload = () => {
+            const saved = localStorage.getItem('vadi_lang') || 'tr';
+            document.getElementById('langSel').value = saved;
+            updateLang(saved);
+        };
+    </script>
+</body>
+</html>

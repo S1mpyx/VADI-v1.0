@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BURÇ ve Radar Teknolojileri</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            line-height: 1.6;
+        }
+
+        /* Menü Yapısı */
+        #menu {
+            height: 80px;
+            background: #001f36;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        #logo img { height: 60px; }
+
+        #nav { display: flex; gap: 30px; }
+
+        #nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        #nav a:hover { color: #38bdf8; }
+
+        /* Taslağa Uygun İçerik Düzeni */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* Sol Sütun: Görsel ve Tarihçe */
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 400px;
+            background: #1e293b;
+            border-radius: 20px;
+            border: 2px solid #38bdf8;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .history-section {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 20px;
+            border-left: 5px solid #38bdf8;
+        }
+
+        /* Sağ Sütun: HİSAR-O Bilgileri */
+        .info-section {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1, h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-text p {
+            margin-bottom: 15px;
+            color: #cbd5e1;
+            font-size: 17px;
+        }
+
+        .tech-specs {
+            margin-top: 25px;
+            background: rgba(0, 31, 54, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .tech-specs ul {
+            list-style: none;
+        }
+
+        .tech-specs li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: #38bdf8;
+        }
+
+        .tech-specs li span {
+            color: white;
+            float: right;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: #38bdf8;
+            color: #001f36;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+            #menu { padding: 0 20px; }
+            #nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+   <div id="navbar-placeholder"></div>
+
+    <div class="container">
+        <div class="left-column">
+    <div class="main-image">
+        <img src="../images/Burç.png" alt="Burç - VADI Hava Savunma Sistemi">
+    </div>
+
+    <div class="history-section">
+        <h2>VADI Hava Savunma Tarihçesi</h2>
+
+        <p>VADI'nin hava savunma sistemleri alanındaki çalışmaları, 2025 yılında gelişmiş tehdit algılama ve katmanlı hava savunma çözümleri geliştirme hedefiyle başlamıştır. İlk konsept tasarımlardan itibaren radar, komuta kontrol ve füze teknolojileri tek bir savunma ağı altında birleştirilerek geleceğin hava savunma platformları oluşturulmuştur.</p>
+
+        <p>Burç Hava Savunma Sistemi, VADI tarafından geliştirilen yeni nesil konsept platformlardan biridir. Gelişmiş radar mimarisi, yüksek hedef takip kapasitesi ve modüler yapısıyla farklı tehditlere karşı etkili savunma sağlaması hedeflenmektedir.</p>
+    </div>
+</div>
+
+<div class="info-section">
+    <h1>BURÇ Hava Savunma Sistemi</h1>
+
+    <div class="info-text">
+        <p>BURÇ, VADI tarafından geliştirilen orta ve uzun menzilli hava savunma ihtiyaçlarını karşılamak amacıyla tasarlanmış yeni nesil konsept hava savunma sistemidir.</p>
+
+        <p>Sistem; savaş uçakları, helikopterler, insansız hava araçları, seyir füzeleri ve farklı hava tehditlerine karşı 360 derece koruma sağlayacak şekilde tasarlanmıştır. Modüler mimarisi sayesinde farklı radar ve komuta kontrol sistemleriyle entegre çalışabilecek altyapıya sahiptir.</p>
+
+        <div class="tech-specs">
+            <h3>BURÇ Teknik Veriler</h3>
+            <ul>
+                <li>Önleme Menzili: <span>30+ KM</span></li>
+                <li>Önleme İrtifası: <span>15+ KM</span></li>
+                <li>Takip Kapasitesi: <span>64+ Hedef</span></li>
+                <li>Güdüm Sistemi: <span>Aktif RF Arayıcı Başlık</span></li>
+            </ul>
+        </div>
+
+        <a href="../index.html" class="back-btn">← Ana Sayfaya Dön</a>
+    </div>
+</div>
+    </div>
+
+</body>
+ <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // ?v=... eklentisi tarayıcı önbellek (cache) takılmalarını engeller
+            fetch('../navbar.html?v=' + new Date().getTime())
+                .then(response => {
+                    if (!response.ok) throw new Error('navbar.html yüklenemedi');
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('navbar-placeholder').innerHTML = data;
+                })
+                .catch(error => console.error('Hata:', error));
+        });
+    </script>
+</html>

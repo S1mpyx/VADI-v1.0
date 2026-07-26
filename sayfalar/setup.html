@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donanım Üretimi - Havacılık ve Teknoloji</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            line-height: 1.6;
+        }
+
+       
+       
+        /* Konteyner Düzeni */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Sol ve Sağ iki ana sütun */
+            gap: 30px;
+        }
+
+        /* Sol Taraf: Slider ve Tarihçe */
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* --- Hibrit Slider Yapısı --- */
+        .image-box {
+            background: #1e293b;
+            border: 2px solid #38bdf8;
+            border-radius: 15px;
+            overflow: hidden; /* Dışarı taşmayı engeller */
+            height: 400px; /* Sabit yükseklik */
+            position: relative;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slider-wrapper img {
+            min-width: 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Resmi bozmadan kutuyu doldurur */
+            object-position: center; /* Resmi ortalar */
+        }
+
+        /* Navigasyon Butonları */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: #38bdf8;
+            border: none;
+            padding: 15px 12px;
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: bold;
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .slider-btn:hover {
+            background: rgba(56, 189, 248, 0.8);
+            color: white;
+        }
+
+        .prev-btn { left: 5px; border-radius: 5px; }
+        .next-btn { right: 5px; border-radius: 5px; }
+
+        /* Tarihçe Kutusu */
+        .history-box {
+            background: #1e293b;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        /* Sağ Taraf: Bilgiler */
+        .info-box {
+            background: #1e293b;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            height: 100%;
+        }
+
+        h1, h2, h3 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #cbd5e1;
+            font-size: 17px;
+        }
+
+        .tech-specs {
+            margin-top: 25px;
+            background: rgba(0, 31, 54, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .tech-specs ul { list-style: none; }
+
+        .tech-specs li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: #38bdf8;
+        }
+
+        .tech-specs li span {
+            color: white;
+            float: right;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover { text-decoration: underline; }
+
+        /* Mobil Uyumluluk */
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            #menu { padding: 0 20px; }
+            #nav { display: none; }
+            .image-box { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+  
+
+    <div class="container">
+        <div class="left-column">
+            <div class="image-box">
+                <button class="slider-btn prev-btn" onclick="moveSlide(-1)" aria-label="Önceki Resim">&#10094;</button>
+                <div class="slider-wrapper" id="sliderWrapper">
+                    <img src="../images/bulut.png" alt="MAM-L">
+                    <img src="../images/mızrak.png" alt="SOM"> 
+                    <img src="../images/uluç.png" alt="GÖKDOĞAN">
+                </div>
+                <button class="slider-btn next-btn" onclick="moveSlide(1)" aria-label="Sonraki Resim">&#10095;</button>
+            </div>
+
+            <div class="history-box">
+                <h2>Üretim Tarihçesi</h2>
+
+<p>VADI'nin üretim ve mühendislik yolculuğu, 2025 yılında ileri savunma teknolojileri geliştirme vizyonuyla başlamıştır. Kuruluşundan bu yana elektronik sistemler, akıllı mühimmatlar, roket teknolojileri ve otonom platformlar için yenilikçi tasarım, simülasyon ve konsept geliştirme çalışmaları yürütmektedir.</p>
+
+<p>Bugün VADI, geliştirdiği mühendislik altyapısı sayesinde hava araçları, füze sistemleri ve savunma platformları için yüksek hassasiyetli elektronik çözümler, aviyonik sistemler ve ileri üretim teknolojileri üzerine çalışmalarını sürdürmektedir.</p>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h1>Hassas Donanım Üretimi</h1>
+            <div class="info-text">
+                <p>Donanım üretimi; aviyonik bilgisayarlar, çok katmanlı devre kartları, arayıcı başlık bileşenleri ve yüksek hassasiyetli mekanik parçaların milli imkanlarla üretilmesini kapsar.</p>
+                <p>Milli mühimmatların (BULUT, ULUÇ, MIZRAK) güdüm kitleri ve akıllı sensörleri, en yüksek askeri standartlarda üretilmektedir.</p>
+                
+                <div class="tech-specs">
+                    <h3>Üretim Standartları</h3>
+                    <ul>
+                        <li>Yarı İletken Teknolojisi: <span>GaN (Galyum Nitrat)</span></li>
+                        <li>Aviyonik Sistemler: <span>MIL-STD-810 Standartları</span></li>
+                        <li>Optik Üretim: <span>Termal ve Kızılötesi Sensörler</span></li>
+                        <li>PCB Katman Sayısı: <span>20+ Çok Katmanlı Tasarımlar</span></li>
+                    </ul>
+                </div>
+
+                <a href="../index.html" class="back-btn" style="margin-top: 30px;">← Ana Sayfaya Dön</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const wrapper = document.getElementById('sliderWrapper');
+        const totalSlides = document.querySelectorAll('.slider-wrapper img').length;
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            }
+            if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            }
+
+            const offset = currentSlide * -100;
+            wrapper.style.transform = `translateX(${offset}%)`;
+        }
+        
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // ?v=... eklentisi tarayıcı önbellek (cache) takılmalarını engeller
+            fetch('../navbar.html?v=' + new Date().getTime())
+                .then(response => {
+                    if (!response.ok) throw new Error('navbar.html yüklenemedi');
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('navbar-placeholder').innerHTML = data;
+                })
+                .catch(error => console.error('Hata:', error));
+        });
+    </script>
+
+</body>
+</html>
+<script src="../cart-system.js"></script>

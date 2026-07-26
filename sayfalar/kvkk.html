@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KVKK Aydınlatma Metni - Havacılık ve Teknoloji</title>
+    <style>
+        /* Temel Stil Ayarları */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #020617; /* Hakkımızda sayfasıyla uyumlu derin lacivert */
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigasyon Menüsü */
+        
+        /* Sepet İkonu ve Badge */
+        .cart-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-badge {
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            border: 2px solid #001f36;
+            display: none;
+        }
+
+        /* Hero (Başlık) Bölümü */
+        #kvkk-hero {
+            height: 50vh;
+            background: linear-gradient(to bottom, rgba(2,6,23,0.6), #020617), url('arkaplan.png') center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        #kvkk-hero h1 {
+            font-size: 45px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .blue-line {
+            width: 80px;
+            height: 4px;
+            background: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        /* İçerik Kartı */
+        .content-section {
+            max-width: 1000px;
+            margin: -80px auto 50px;
+            background: #0f172a;
+            padding: 60px;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid #1e293b;
+        }
+
+        .kvkk-block {
+            margin-bottom: 35px;
+        }
+
+        .kvkk-block h2 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+            font-size: 24px;
+            border-left: 4px solid #38bdf8;
+            padding-left: 15px;
+        }
+
+        .kvkk-block p {
+            font-size: 17px;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .kvkk-block ul {
+            padding-left: 25px;
+            color: #cbd5e1;
+        }
+
+        .kvkk-block ul li {
+            margin-bottom: 10px;
+        }
+
+        /* Düzenlenen İletişim Butonu */
+        .contact-btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background-color: transparent;
+            color: #38bdf8;
+            border: 2px solid #38bdf8;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .contact-btn:hover {
+            background-color: #38bdf8;
+            color: #020617;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            opacity: 0.5;
+            font-size: 14px;
+        }
+
+        /* Mobil Uyumluluk */
+        @media (max-width: 768px) {
+            #menu { padding: 0 20px; }
+            #nav { display: none; }
+            .content-section { margin: 20px auto; padding: 30px; }
+            #kvkk-hero h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="navbar-placeholder"></div>
+
+<section id="kvkk-hero">
+    <h1>KVKK AYDINLATMA METNİ</h1>
+    <div class="blue-line"></div>
+    <p style="font-size: 20px; font-weight: 300; opacity: 0.8;">Veri Güvenliğiniz Bizim İçin Önemlidir</p>
+</section>
+
+<div class="content-section">
+    <div class="kvkk-block">
+        <h2>1. Veri Sorumlusu</h2>
+        <p>VADI Air Systems olarak, kişisel verilerinizin güvenliği hususuna azami hassasiyet göstermekteyiz. 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca kişisel verileriniz; veri sorumlusu olarak tarafımızca aşağıda açıklanan kapsamda işlenebilecektir.</p>
+    </div>
+
+    <div class="kvkk-block">
+        <h2>2. Kişisel Verilerin İşlenme Amacı</h2>
+        <p>Kişisel verileriniz, şirketimiz tarafından sunulan ürün ve hizmetlerin takibi, satış sonrası destek süreçlerinin yönetilmesi ve Milli Teknoloji Hamlesi vizyonumuz doğrultusunda bilgilendirme faaliyetlerinin yürütülmesi amacıyla işlenmektedir.</p>
+        <ul>
+            <li>Sipariş ve teslimat süreçlerinin yürütülmesi</li>
+            <li>Müşteri memnuniyetine yönelik aktivitelerin planlanması</li>
+            <li>Bilgi güvenliği süreçlerinin planlanması ve denetimi</li>
+        </ul>
+    </div>
+
+    <div class="kvkk-block">
+        <h2>3. Veri Sahibi Hakları</h2>
+        <p>KVKK’nın 11. maddesi uyarınca her veri sahibi;</p>
+        <ul>
+            <li>Kişisel verisinin işlenip işlenmediğini öğrenme,</li>
+            <li>İşlenmişse buna ilişkin bilgi talep etme,</li>
+            <li>İşlenme amacına uygun kullanılıp kullanılmadığını öğrenme,</li>
+            <li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme hakkına sahiptir.</li>
+        </ul>
+    </div>
+
+    <div class="kvkk-block" style="border-top: 1px solid #1e293b; padding-top: 40px; margin-top: 50px; text-align: center;">
+        <p style="margin-bottom: 5px;">Sorularınız veya hak talepleriniz için bizimle iletişime geçebilirsiniz.</p>
+        <a href="Denemeiletisim.html" class="contact-btn">
+            İletişim Sayfasına Git
+        </a>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025 VADI Air Systems | Tüm Hakları Saklıdır.</p>
+</footer>
+
+<script>
+    // Sepet Sayısını Güncelleyen Fonksiyon (LocalStorage)
+    function updateGlobalBadge() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const badge = document.getElementById('global-cart-count');
+        if (badge) {
+            badge.innerText = cart.length;
+            badge.style.display = cart.length > 0 ? 'inline-block' : 'none';
+        }
+    }
+
+    // Sayfa yüklendiğinde ve depolama değiştiğinde çalıştır
+    window.onload = updateGlobalBadge;
+    window.addEventListener('storage', updateGlobalBadge);
+</script>
+ <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // ?v=... eklentisi tarayıcı önbellek (cache) takılmalarını engeller
+            fetch('../navbar.html?v=' + new Date().getTime())
+                .then(response => {
+                    if (!response.ok) throw new Error('navbar.html yüklenemedi');
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('navbar-placeholder').innerHTML = data;
+                })
+                .catch(error => console.error('Hata:', error));
+        });
+    </script>
+</body>
+</html>

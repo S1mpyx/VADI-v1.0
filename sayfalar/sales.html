@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesafeli Satış Sözleşmesi - Havacılık ve Teknoloji</title>
+    <style>
+        /* Tasarım Çizgisi Ayarları */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #020617;
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+      
+        .cart-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-badge {
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            border: 2px solid #001f36;
+            display: none;
+        }
+
+        /* Hero Bölümü */
+        #contract-hero {
+            height: 50vh;
+            background: linear-gradient(to bottom, rgba(2,6,23,0.6), #020617), url('arkaplan.png') center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        #contract-hero h1 {
+            font-size: 40px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .blue-line {
+            width: 80px;
+            height: 4px;
+            background: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        /* İçerik Bölümü */
+        .content-section {
+            max-width: 1000px;
+            margin: -80px auto 50px;
+            background: #0f172a;
+            padding: 60px;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid #1e293b;
+        }
+
+        .contract-block {
+            margin-bottom: 35px;
+        }
+
+        .contract-block h2 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+            font-size: 22px;
+            border-left: 4px solid #38bdf8;
+            padding-left: 15px;
+            text-transform: uppercase;
+        }
+
+        .contract-block p, .contract-block li {
+            font-size: 16px;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        .contract-block ul {
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        /* İletişim Butonu */
+        .contact-btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background-color: transparent;
+            color: #38bdf8;
+            border: 2px solid #38bdf8;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .contact-btn:hover {
+            background-color: #38bdf8;
+            color: #020617;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            opacity: 0.5;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            #menu { padding: 0 20px; }
+            #nav { display: none; }
+            .content-section { margin: 20px auto; padding: 30px; }
+            #contract-hero h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="navbar-placeholder"></div>
+<section id="contract-hero">
+    <h1>MESAFELİ SATIŞ SÖZLEŞMESİ</h1>
+    <div class="blue-line"></div>
+    <p style="font-size: 18px; opacity: 0.8;">Güvenli Alışveriş ve Yasal Haklarınız</p>
+</section>
+
+<div class="content-section">
+    <div class="contract-block">
+        <h2>1. TARAFLAR</h2>
+        <p>İşbu Sözleşme, "VADI Air Systems" (Bundan sonra SATICI olarak anılacaktır) ile web sitesi üzerinden ürün siparişi veren kullanıcı (Bundan sonra ALICI olarak anılacaktır) arasında, aşağıda belirtilen hükümler çerçevesinde akdedilmiştir.</p>
+    </div>
+
+    <div class="contract-block">
+        <h2>2. KONU</h2>
+        <p>İşbu sözleşmenin konusu, ALICI'nın SATICI'ya ait web sitesi üzerinden elektronik ortamda siparişini verdiği, nitelikleri ve satış fiyatı belirtilen ürünün satışı ve teslimi ile ilgili olarak 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği hükümleri uyarınca tarafların hak ve yükümlülüklerinin saptanmasıdır.</p>
+    </div>
+
+    <div class="contract-block">
+        <h2>3. ÜRÜN VE TESLİMAT</h2>
+        <p>Ürünlerin cinsi, miktarı, marka/modeli ve satış bedeli sipariş sonlandırıldığı andaki bilgilerden oluşmaktadır. Figür ve maket gibi hassas ürünler, SATICI tarafından kargo sürecinde zarar görmeyecek şekilde paketlenerek ALICI'nın belirttiği adrese gönderilir.</p>
+    </div>
+
+    <div class="contract-block">
+        <h2>4. CAYMA HAKKI</h2>
+        <p>ALICI, ürünü teslim aldığı tarihten itibaren 14 (on dört) gün içinde herhangi bir gerekçe göstermeksizin cayma hakkını kullanabilir. Ancak;</p>
+        <ul>
+            <li>Koruyucu ambalajı, mührü, paketi açılmış ürünlerin iadesi sağlık ve hijyen açısından uygun değilse iade alınmaz.</li>
+            <li>Figür ve maketlerin orijinalliğini bozan, montajı yapılmış veya boyanmış ürünlerde cayma hakkı kullanılamaz.</li>
+        </ul>
+    </div>
+
+    <div class="contract-block">
+        <h2>5. GENEL HÜKÜMLER</h2>
+        <p>SATICI, sözleşme konusu ürünün sağlam, eksiksiz ve siparişte belirtilen niteliklere uygun teslim edilmesinden sorumludur. Mücbir sebepler veya nakliyeyi engelleyen olağanüstü durumlar nedeniyle ürün süresi içinde teslim edilemezse, SATICI durumu ALICI'ya bildirmekle yükümlüdür.</p>
+    </div>
+
+    <div class="contract-block" style="border-top: 1px solid #1e293b; padding-top: 40px; margin-top: 50px; text-align: center;">
+        <p style="margin-bottom: 5px;">Sözleşme şartları hakkında detaylı bilgi için bize ulaşın.</p>
+        <a href="Denemeiletisim.html" class="contact-btn">
+            Müşteri Hizmetleri
+        </a>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025 VADI Air Systems | Tüm Hakları Saklıdır.</p>
+</footer>
+
+<script>
+    function updateGlobalBadge() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const badge = document.getElementById('global-cart-count');
+        if (badge) {
+            badge.innerText = cart.length;
+            badge.style.display = cart.length > 0 ? 'inline-block' : 'none';
+        }
+    }
+    window.onload = updateGlobalBadge;
+    window.addEventListener('storage', updateGlobalBadge);
+</script>
+ <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // ?v=... eklentisi tarayıcı önbellek (cache) takılmalarını engeller
+            fetch('../navbar.html?v=' + new Date().getTime())
+                .then(response => {
+                    if (!response.ok) throw new Error('navbar.html yüklenemedi');
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('navbar-placeholder').innerHTML = data;
+                })
+                .catch(error => console.error('Hata:', error));
+        });
+    </script>
+</body>
+</html>

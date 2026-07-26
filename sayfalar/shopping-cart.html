@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepetim ve Ödeme - Havacılık ve Teknoloji</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #0f172a; color: white; min-height: 100vh; overflow-x: hidden; }
+
+        /* Menü */
+        #menu { height: 80px; background: #001f36; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        #logo img { height: 150px; }
+        #nav { display: flex; align-items: center; gap: 30px; }
+        #nav a { color: white; text-decoration: none; font-size: 18px; transition: 0.3s; }
+        .cart-container { position: relative; display: flex; align-items: center; background: #1e3a8a; padding: 8px 15px; border-radius: 10px; }
+        .cart-badge { background: #ef4444; color: white; font-size: 12px; font-weight: bold; padding: 2px 6px; border-radius: 50%; margin-left: 8px; display: none; }
+
+        /* Ana İçerik Grid Yapısı */
+        .main-layout { max-width: 1300px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 450px; gap: 40px; align-items: start; }
+
+        /* Ürün Listesi */
+        .cart-section h2 { color: #38bdf8; margin-bottom: 25px; border-bottom: 2px solid #1e3a8a; padding-bottom: 10px; }
+        .cart-item { background: #1e293b; border-radius: 15px; padding: 20px; display: flex; align-items: center; gap: 20px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.05); }
+        .cart-item img { width: 100px; height: 100px; object-fit: contain; background: #0f172a; border-radius: 10px; }
+        .item-info { flex-grow: 1; }
+        .item-price { font-weight: bold; color: #38bdf8; font-size: 20px; }
+        .remove-btn { background: none; border: 1px solid #ef4444; color: #ef4444; padding: 8px 15px; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+
+        /* Ödeme Formu */
+        .payment-section { background: #1e293b; padding: 30px; border-radius: 20px; border: 1px solid #38bdf8; position: sticky; top: 120px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+
+        /* Kredi Kartı Görseli */
+        .credit-card { background: linear-gradient(135deg, #334155 0%, #001f36 100%); width: 100%; height: 200px; border-radius: 15px; padding: 25px; position: relative; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.1); }
+        .card-chip { width: 45px; height: 35px; background: linear-gradient(135deg, #ffd700, #b8860b); border-radius: 5px; }
+        .card-logo { position: absolute; top: 25px; right: 25px; font-weight: bold; color: #38bdf8; font-size: 22px; font-style: italic; }
+        .card-number-display { font-size: 20px; letter-spacing: 3px; margin-top: 40px; display: block; color: #fff; }
+        .card-holder-display { margin-top: 25px; text-transform: uppercase; font-size: 13px; color: #94a3b8; }
+        .card-expiry-display { position: absolute; bottom: 25px; right: 25px; font-size: 15px; }
+
+        /* Form Elemanları */
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; margin-bottom: 6px; font-size: 14px; color: #94a3b8; }
+        .input-group input { width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; color: white; border-radius: 8px; outline: none; }
+        .input-group input:focus { border-color: #38bdf8; }
+
+        .total-box { margin-top: 20px; padding-top: 20px; border-top: 1px solid #334155; display: flex; justify-content: space-between; font-size: 22px; font-weight: bold; }
+        .pay-btn { width: 100%; background: #38bdf8; color: #001f36; border: none; padding: 18px; font-size: 18px; font-weight: bold; border-radius: 10px; cursor: pointer; transition: 0.3s; margin-top: 20px; }
+
+        /* --- 3D SECURE MODAL --- */
+        #otp-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; align-items: center; justify-content: center; }
+        .otp-box { background: #1e293b; padding: 40px; border-radius: 15px; border: 2px solid #38bdf8; width: 380px; text-align: center; box-shadow: 0 0 50px rgba(56, 189, 248, 0.2); }
+        #otp-input { width: 100%; padding: 15px; background: #0f172a; border: 1px solid #334155; color: white; border-radius: 8px; text-align: center; font-size: 28px; letter-spacing: 8px; margin-bottom: 25px; outline: none; }
+
+        /* Bildirim */
+        #notification { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); width: 350px; padding: 20px; border-radius: 0 0 15px 15px; text-align: center; transition: 0.6s; z-index: 3000; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="notification"></div>
+
+    <div id="otp-modal">
+        <div class="otp-box">
+            <h3 style="color:#38bdf8; margin-bottom:15px;">3D Secure Güvenlik Onayı</h3>
+            <p style="font-size:14px; color:#94a3b8; margin-bottom:20px;">Telefonunuza gelen 6 haneli kodu giriniz.</p>
+            <input type="text" id="otp-input" maxlength="6" placeholder="000000">
+            <button class="pay-btn" style="margin-top:0;" onclick="verifyOTP()">DOĞRULA VE ÖDE</button>
+            <p style="margin-top:15px; font-size:12px; color:#64748b; cursor:pointer;" onclick="document.getElementById('otp-modal').style.display='none'">İptal Et</p>
+        </div>
+    </div>
+
+    <div id="menu">
+        <div id="logo"><a href="../index.html"><img src="../vadis.png" alt="Logo"></a></div>
+        <div id="nav">
+            <a href="../index.html">Ana Sayfa</a>
+            <div class="cart-container">
+                <a href="/sayfalar/shopping-cart.html" style="color:white; text-decoration:none;">🛒 Sepetim</a>
+                <span class="cart-badge" id="global-cart-count">0</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-layout" id="main-layout">
+        </div>
+
+    <script>
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const layout = document.getElementById('main-layout');
+            const globalBadge = document.getElementById('global-cart-count');
+
+            if(cart.length === 0) {
+                globalBadge.style.display = 'none';
+                layout.innerHTML = `<div style="grid-column: span 2; text-align:center; padding:100px;"><h2>Sepetiniz boş.</h2><br><a href="../index.html" style="color:#38bdf8; text-decoration:none;">Ürünlere Göz At</a></div>`;
+                return;
+            }
+
+            globalBadge.innerText = cart.length;
+            globalBadge.style.display = 'inline-block';
+
+            let itemsHtml = '<div class="cart-section"><h2>Sepetim</h2>';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                itemsHtml += `
+                    <div class="cart-item">
+                        <img src="${item.img}" onerror="this.src='https://via.placeholder.com/100'">
+                        <div class="item-info">
+                            <h3>${item.name}</h3>
+                            <p class="item-price">${item.price.toLocaleString()} TL</p>
+                        </div>
+                        <button class="remove-btn" onclick="removeItem(${index})">Kaldır</button>
+                    </div>
+                `;
+            });
+            itemsHtml += '</div>';
+
+            let paymentHtml = `
+                <div class="payment-section">
+                    <h3>Güvenli Ödeme</h3>
+                    <div class="credit-card">
+                        <div class="card-chip"></div>
+                        <div class="card-logo" id="cardLogo">PAY</div>
+                        <span class="card-number-display" id="cardNumDisp">0000 0000 0000 0000</span>
+                        <div class="card-holder-display" id="cardNameDisp">AD SOYAD</div>
+                        <div class="card-expiry-display" id="cardExpDisp">00/00</div>
+                    </div>
+
+                    <div class="input-group"><label>Kart Sahibi</label><input type="text" id="inName" placeholder="AD SOYAD" oninput="updateCard()"></div>
+                    <div class="input-group"><label>Kart Numarası</label><input type="text" id="inNumber" maxlength="16" placeholder="0000000000000000" oninput="updateCard()"></div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="input-group"><label>S.K.T</label><input type="text" id="inExpiry" maxlength="5" placeholder="AA/YY" oninput="formatExpiry()"></div>
+                        <div class="input-group"><label>CVV</label><input type="password" id="inCVV" maxlength="3" placeholder="***"></div>
+                    </div>
+
+                    <div class="total-box"><span>Toplam:</span><span>${total.toLocaleString()} TL</span></div>
+                    <button class="pay-btn" onclick="start3DSecure()">Ödemeyi Tamamla</button>
+                </div>
+            `;
+            layout.innerHTML = itemsHtml + paymentHtml;
+        }
+
+        // --- Kart Fonksiyonları ---
+        function formatExpiry() {
+            let input = document.getElementById('inExpiry');
+            let value = input.value.replace(/\D/g, '');
+            if (value.length > 2) input.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            else input.value = value;
+            updateCard();
+        }
+
+        function updateCard() {
+            const name = document.getElementById('inName').value;
+            const num = document.getElementById('inNumber').value;
+            const exp = document.getElementById('inExpiry').value;
+            const logo = document.getElementById('cardLogo');
+
+            let formattedNum = num.replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim();
+            document.getElementById('cardNameDisp').innerText = name.toUpperCase() || "AD SOYAD";
+            document.getElementById('cardNumDisp').innerText = formattedNum || "0000 0000 0000 0000";
+            document.getElementById('cardExpDisp').innerText = exp || "00/00";
+
+            if (num.startsWith('4')) { logo.innerText = "VISA"; logo.style.color = "#fff"; }
+            else if (num.startsWith('5')) { logo.innerText = "MASTERCARD"; logo.style.color = "#eb001b"; }
+            else if (num.startsWith('9')) { logo.innerText = "TROY"; logo.style.color = "#00a5df"; }
+            else { logo.innerText = "PAY"; logo.style.color = "#38bdf8"; }
+        }
+
+        // --- Ödeme ve Simülasyon ---
+        function start3DSecure() {
+            const name = document.getElementById('inName').value;
+            const num = document.getElementById('inNumber').value;
+            if(name.length < 5 || num.length < 16) {
+                showNotification("Kart bilgilerini eksiksiz giriniz!", "error");
+                return;
+            }
+            document.getElementById('otp-modal').style.display = 'flex';
+        }
+
+        function verifyOTP() {
+            const otp = document.getElementById('otp-input').value;
+            if(otp.length < 4) {
+                showNotification("Geçersiz kod!", "error");
+                return;
+            }
+
+            document.getElementById('otp-modal').style.display = 'none';
+            showNotification("Ödemeniz başarıyla tamamlandı!", "success");
+            
+            setTimeout(() => {
+                localStorage.removeItem('cart');
+                renderCart();
+            }, 1500);
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function showNotification(msg, type) {
+            const note = document.getElementById('notification');
+            note.innerText = msg;
+            note.style.background = type === 'success' ? '#22c55e' : '#ef4444';
+            note.style.color = 'white';
+            note.style.top = '20px';
+            setTimeout(() => { note.style.top = '-100px'; }, 3000);
+        }
+
+        window.onload = renderCart;
+    </script>
+</body>
+</html>

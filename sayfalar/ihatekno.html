@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İHA Teknolojileri - Havacılık ve Teknoloji</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            line-height: 1.6;
+        }
+
+     
+        /* Konteyner Düzeni */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* Sol Taraf: Slider ve Tarihçe */
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* TAM OTURAN BUTONLU SLIDER YAPISI */
+        .image-box {
+            background: #1e293b; /* Arka plan rengini geri getirdik */
+            border: 2px solid #38bdf8;
+            border-radius: 15px;
+            overflow: hidden; /* Dışarı taşmayı engeller */
+            height: 400px; /* Sabit yükseklik */
+            position: relative;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slider-wrapper img {
+            min-width: 100%;
+            width: 100%;
+            height: 100%;
+            /* GÜNCELLEME: Resimleri bozmadan kutuyu TAM DOLDURUR */
+            object-fit: cover; 
+            object-position: center; /* Resmi ortalar */
+        }
+
+        /* Navigasyon Butonları */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: #38bdf8;
+            border: none;
+            padding: 15px 12px;
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: bold;
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .slider-btn:hover {
+            background: rgba(56, 189, 248, 0.8);
+            color: white;
+        }
+
+        .prev-btn { left: 5px; border-radius: 5px; }
+        .next-btn { right: 5px; border-radius: 5px; }
+
+        .history-box {
+            background: #1e293b;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        /* Sağ Taraf: Bilgiler */
+        .info-box {
+            background: #1e293b;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            height: 100%;
+        }
+
+        h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #38bdf8;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #cbd5e1;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover { text-decoration: underline; }
+
+        /* Mobil Uyumluluk */
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            #menu { padding: 0 20px; }
+            #nav { display: none; }
+            .image-box { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+    
+
+    <div class="container">
+        <div class="left-column">
+            <div class="image-box">
+                <button class="slider-btn prev-btn" onclick="moveSlide(-1)" aria-label="Önceki Resim">&#10094;</button>
+                <div class="slider-wrapper" id="sliderWrapper">
+                    <img src="../images/sahin.png" alt="VD-Şahin">
+                    <img src="../images/turna.png" alt="Turna-D"> 
+                    <img src="../images/bozkurt.png" alt="bozkurt">
+                </div>
+                <button class="slider-btn next-btn" onclick="moveSlide(1)" aria-label="Sonraki Resim">&#10095;</button>
+            </div>
+
+            <div class="history-box">
+                <h2>Tarihçesi</h2>
+                <p>VADI'nin temelleri, 2025 yılında ileri mühendislik ve savunma teknolojileri alanında yenilikçi çözümler geliştirme vizyonuyla atılmıştır. Kuruluşundan bu yana havacılık, savunma sistemleri, roket teknolojileri ve otonom platformlar üzerine araştırma, tasarım ve simülasyon çalışmaları yürütmektedir.</p>
+
+<p>İlk konsept tasarımlardan gelişmiş mühendislik simülasyonlarına kadar uzanan bu süreç, VADI'nin geleceğin teknolojilerini bugünden geliştirme anlayışını yansıtmaktadır. Her proje; araştırma, mühendislik ve inovasyonu bir araya getirerek savunma ve havacılık alanında yeni nesil çözümler üretme hedefinin bir parçasıdır.</p>
+            </div>
+        </div>
+
+        <div class="info-box">
+    <h2>İHA Teknolojileri Hakkında</h2>
+    <p><strong>Gözcü ve Taarruz Sistemleri:</strong> Modern savaş alanlarında keşif, gözetleme ve hassas vuruş yetenekleri sunan İnsansız Hava Araçları, operasyonel maliyetleri düşürürken personel güvenliğini en üst düzeye çıkarır.</p>
+    
+    <p><strong>Yapay Zeka Entegrasyonu:</strong> Gelişmiş görüntü işleme algoritmaları sayesinde hedefleri otomatik olarak tanımlayabilir ve zorlu hava koşullarında bile rotasını koruyabilir.</p>
+    
+    <p><strong>Milli Yazılım:</strong> Tüm uçuş kontrol sistemleri ve görev bilgisayarları yerli mühendisler tarafından geliştirilen kriptolu yazılımlarla korunmaktadır.</p>
+    
+    <p><strong>Kullanım Alanları:</strong> Sadece askeri değil; afet yönetimi, tarımsal gözlem ve trafik denetleme gibi sivil alanlarda da aktif rol almaktadır.</p>
+
+    <div style="margin-top: 40px; padding: 20px; border-left: 4px solid #38bdf8; background: rgba(56, 189, 248, 0.05); border-radius: 0 10px 10px 0;">
+        <p style="font-style: italic; font-size: 1.1rem; color: #f8fafc; margin-bottom: 10px;">
+            "İstikbal göklerdedir; çünkü göklerini koruyamayan milletler, yarınlarından asla emin olamazlar."
+        </p>
+        <p style="text-align: right; font-weight: bold; color: #38bdf8; margin-bottom: 0;">
+            — Mustafa Kemal ATATÜRK
+        </p>
+    </div>
+
+    <a href="../index.html" class="back-btn" style="margin-top: 30px;">← Ana Sayfaya Dön</a>
+</div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const wrapper = document.getElementById('sliderWrapper');
+        const totalSlides = document.querySelectorAll('.slider-wrapper img').length;
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            }
+            if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            }
+
+            const offset = currentSlide * -100;
+            wrapper.style.transform = `translateX(${offset}%)`;
+        }
+    </script>
+ <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // ?v=... eklentisi tarayıcı önbellek (cache) takılmalarını engeller
+            fetch('../navbar.html?v=' + new Date().getTime())
+                .then(response => {
+                    if (!response.ok) throw new Error('navbar.html yüklenemedi');
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('navbar-placeholder').innerHTML = data;
+                })
+                .catch(error => console.error('Hata:', error));
+        });
+    </script>
+
+</body>
+</html>

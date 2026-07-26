@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Havacılık ve Teknoloji - Savunma Sanayii & Figür Market</title>
+    <style>
+        html {
+    scroll-behavior: smooth;
+}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+                radial-gradient(at 90% 90%, rgba(30, 58, 138, 0.15) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Kaydırma Efekti İçin Sınıflar */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- NAVİGASYON VE SEPET --- */
+        #navbar-placeholder {
+            min-height: 70px;
+        }
+
+        #logo img {
+            height: 60px;
+            display: block;
+        }
+
+        #nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        #nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        #nav a:hover {
+            color: #38bdf8;
+        }
+
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .search-input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: #38bdf8;
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* --- ANA BANNER / SLIDER --- */
+        #banner {
+            height: 600px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .slider-container {
+            display: flex;
+            height: 100%;
+            width: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+        }
+
+        .slider-btn:hover {
+            background: white;
+            color: #001f36;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev-btn { left: 20px; }
+        .next-btn { right: 20px; }
+
+        .indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 15;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: white;
+            transform: scale(1.5);
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        /* --- SAYAÇLAR --- */
+        #counters {
+            padding: 60px;
+            background: #001f36;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+            border-top: 1px solid rgba(56, 189, 248, 0.2);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+        }
+        .counter-item h2 {
+            font-size: 48px;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+        .counter-item p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.8);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- PORTFOLYO BÖLÜMÜ --- */
+        #extra-content {
+            padding: 80px 60px;
+            background: transparent;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .image-button {
+            background: #1e293b;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-decoration: none;
+            color: white;
+            display: block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .image-button:hover {
+            transform: scale(1.05);
+            border-color: #38bdf8;
+            background: #1e3a8a;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .image-button img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .image-button:hover img { transform: scale(1.1); }
+
+        .content { padding: 20px; text-align: center; }
+
+        /* --- FİGÜR SATIŞ BÖLÜMÜ --- */
+        #figure-sales {
+            padding: 80px 60px;
+            background: #001f36;
+            overflow: hidden;
+            border-top: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .figure-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto 40px auto;
+        }
+
+        .figure-controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        .fig-control-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #38bdf8;
+            border: 1px solid #38bdf8;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .fig-control-btn:hover {
+            background: #38bdf8;
+            color: #001f36;
+        }
+
+        .figure-slider-viewport {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .figure-slider {
+            display: flex;
+            gap: 20px;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 20px 0;
+        }
+
+        .figure-card {
+            min-width: calc((100% - 80px) / 5);
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .figure-slider:hover .figure-card {
+            opacity: 0.7;
+            transform: scale(0.95);
+        }
+
+        .figure-slider .figure-card:hover {
+            opacity: 1;
+            transform: scale(1.05);
+            border-color: #38bdf8;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+            z-index: 10;
+        }
+
+        .figure-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .figure-card h3 { font-size: 16px; margin-bottom: 8px; color: #38bdf8; transition: 0.3s;}
+        .figure-card .price { font-size: 18px; font-weight: bold; color: #fff; margin-bottom: 15px;}
+
+        .quick-add-btn {
+            background: #38bdf8;
+            color: #001f36;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+            opacity: 0;
+            transform: translateY(10px);
+            text-decoration: none; /* Alt çizgiyi kaldırır */
+    display: inline-block;
+        }
+
+        .figure-card:hover .quick-add-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .quick-add-btn:hover {
+            background: white;
+        }
+
+        /* --- SEPET TASARIMI --- */
+        .cart-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-icon {
+            font-size: 22px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-icon:hover { color: #38bdf8; }
+
+        .cart-badge {
+            background: #ef4444;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            border: 2px solid #001f36;
+            display: none;
+        }
+
+        /* FOOTER */
+        #footer {
+            background: #001f36;
+            padding: 60px 60px 20px 60px;
+            border-top: 1px solid rgba(56, 189, 248, 0.2);
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .footer-section h3 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-section ul {
+            list-style: none;
+        }
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        .footer-section ul li a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .footer-section ul li a:hover {
+            color: #38bdf8;
+            padding-left: 5px;
+        }
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .social-icons a {
+            font-size: 20px;
+            color: white;
+            transition: 0.3s;
+        }
+        .social-icons a:hover {
+            color: #38bdf8;
+            transform: scale(1.2);
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+        }
+
+        /* MEDIA QUERIES */
+        @media (max-width: 1200px) {
+            .figure-card { min-width: calc((100% - 60px) / 4); }
+        }
+
+        @media (max-width: 1024px) {
+            .figure-card { min-width: calc((100% - 40px) / 3); }
+            #menu { padding: 0 30px; }
+            #nav { gap: 15px; }
+            #nav a { font-size: 16px; }
+        }
+
+        @media (max-width: 768px) {
+            #menu { padding: 0 20px; }
+            #nav { display: none; }
+            #banner { height: 400px; }
+            .figure-card { min-width: calc((100% - 20px) / 2); }
+            #counters { padding: 30px; }
+            .footer-content { text-align: center; }
+            .social-icons { justify-content: center; }
+        }
+
+        /* HOŞGELDİN MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+
+        .modal-content {
+            width: 85%;
+            max-width: 1000px;
+            background: #001f36;
+            border: 2px solid #38bdf8;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 50px rgba(0,0,0,0.9);
+        }
+
+        .modal-video-container {
+            width: 100%;
+            background: #000;
+            line-height: 0;
+            position: relative;
+        }
+
+        .modal-video-container video {
+            width: 100%;
+            height: auto;
+            object-fit: cover; 
+            max-height: 65vh;
+            display: block;
+        }
+
+        .modal-text {
+            padding: 25px 40px;
+            background: #001f36;
+            color: white;
+            text-align: center;
+            border-top: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .modal-text h2 {
+            color: #38bdf8;
+            margin-bottom: 8px;
+            font-size: 18px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .modal-text p {
+            line-height: 1.5;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 0;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            color: white;
+            background: rgba(0, 0, 0, 0.6);
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10005;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .close-modal:hover {
+            background: #ff4444;
+            border-color: #ff4444;
+            transform: rotate(90deg);
+        }
+
+        .modal-text .quick-add-btn {
+            opacity: 1 !important;
+            transform: none !important;
+            margin-top: 15px;
+            padding: 10px 35px;
+            font-size: 13px;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content { width: 95%; }
+            .modal-text { padding: 15px; }
+            .modal-video-container video { max-height: 40vh; }
+        }
+
+        .settings-container {
+            display: flex;
+            align-items: center;
+            margin-left: 15px;
+        }
+
+        .settings-icon {
+            font-size: 22px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .settings-icon:hover {
+            color: #38bdf8;
+            transform: rotate(45deg);
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+    <div id="introModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeIntro()">&times;</span>
+            
+            <div class="modal-video-container">
+                <video id="vadiVideo" autoplay muted controls playsinline>
+                    <source src="Vadis.mp4" type="video/mp4">
+                    Tarayıcınız video etiketini desteklemiyor.
+                </video>
+            </div>
+
+            <div class="modal-text">
+                <h2>İSTİKBALİN TEKNOLOJİSİ, GÖKYÜZÜNÜN İMZASI</h2>
+                <p>
+                    <b>VADI Air Systems</b> olarak, havacılık dünyasının en kritik bileşenlerini, sınırları zorlayan bir mühendislik vizyonuyla geliştiriyoruz. 
+                    Yerli ve milli üretim önceliğimizle, hava platformlarının kalbi olan motor sistemlerinden, dijital dünyanın en ileri aşaması olan aviyonik ünitelere kadar 
+                    geniş bir yelpazede yüksek teknoloji çözümleri sunuyoruz. Sadece uçak tasarlamıyor, gökyüzünün güvenliğini ve verimliliğini şekillendiren entegre ekosistemler inşa ediyoruz. 
+                    Geleceğin havacılık standartlarını bugünden belirliyoruz.
+                </p>
+                <button class="quick-add-btn" style="opacity: 1; transform: none; margin-top: 25px; padding: 12px 30px;" onclick="closeIntro()">Keşfetmeye Başla</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="banner">
+        <div class="slider-container" id="slider">
+            <div class="slide">
+                <img src="images/bayrakli.png" onerror="this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1920&q=80'">
+            </div>
+            <div class="slide">
+                <img src="images/ErlikHan.png" onerror="this.src='https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=1920&q=80'">
+            </div>
+            <div class="slide">
+                <img src="images/Sahin.png" onerror="this.src='https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=1920&q=80'">
+            </div>
+            <div class="slide">
+                <img src="images/Çetin.png" onerror="this.src='https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1920&q=80'">
+            </div>
+            <div class="slide">
+                <img src="images/Turna.png" onerror="this.src='https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80'">
+            </div>
+        </div>
+
+        <button class="slider-btn prev-btn" id="prevBtn" onclick="prevSlide()"> &lt; </button>
+        <button class="slider-btn next-btn" id="nextBtn" onclick="nextSlide()"> &gt; </button>
+
+        <div class="indicators" id="indicators">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+
+    <div id="counters" class="reveal">
+        <div class="counter-item">
+            <h2 class="counter" data-target="148">0</h2>
+            <p>Tamamlanan Proje</p>
+        </div>
+        <div class="counter-item">
+            <h2 class="counter" data-target="89">0</h2>
+            <p>Yerlilik Oranı (%)</p>
+
+        </div>
+        <div >
+            <button class="quick-add-btn" style="opacity: 1; transform: none; margin-top: 10px; padding: 12px 12px;  border-radius:30px; 3px solid rgb(0, 0, 0)"><img src="images/asagı.png" style="height: 10px;" id="scrollBtn"></button>
+        </div>
+
+        <div class="counter-item">
+            <h2 class="counter" data-target="850">0</h2>
+            <p>Aktif İHA Sayısı</p>
+        </div>
+        <div class="counter-item">
+            <h2 class="counter" data-target="27">0</h2>
+            <p>İhracat Yapılan Ülke</p>
+        </div>
+    </div>
+    
+    <div id="extra-content">
+        <h2 class="section-title reveal">Savunma Sanayii Portfolyosu</h2>
+        <div class="button-grid">
+            <a href="sayfalar/ihatekno.html" class="image-button reveal"><div class="img-container"><img src="images/ihaTekno.png" alt="İHA"></div><div class="content"><h3>İHA Teknolojileri</h3><p>Gözcü Sınıfı İHA'lar</p></div></a>
+            <a href="sayfalar/jetengine.html" class="image-button reveal"><div class="img-container"><img src="images/Jetmotor.png" alt="Motor"></div><div class="content"><h3>Jet Motorları</h3><p>Yüksek İtki Sistemleri</p></div></a>
+            <a href="sayfalar/space.html" class="image-button reveal"><div class="img-container"><img src="images/Uzay.png" alt="Uzay"></div><div class="content"><h3>Uzay Programı</h3><p>Uydu Yerleştirme</p></div></a>
+            <a href="sayfalar/radar.html" class="image-button reveal"><div class="img-container"><img src="images/Radar.png" alt="Radar"></div><div class="content"><h3>Radar Sistemleri</h3><p>Erken Uyarı Ağı</p></div></a>
+            <a href="sayfalar/harp.html" class="image-button reveal"><div class="img-container"><img src="images/Elektro.png" alt="Harp"></div><div class="content"><h3>Elektronik Harp</h3><p>Sinyal Karıştırıcılar</p></div></a>
+         
+            <a href="sayfalar/setup.html" class="image-button reveal"><div class="img-container"><img src="images/Donanım.png" alt="Donanım"></div><div class="content"><h3>Donanım Üretimi</h3><p>Hassas Parçalar</p></div></a>
+        </div>
+    </div>
+
+    <div id="figure-sales">
+        <div class="figure-header reveal">
+            <h2 class="section-title" style="margin-bottom: 0;">Figür Koleksiyonu</h2>
+            <div class="figure-controls">       
+                <button class="fig-control-btn" onclick="moveFigSlider(-1)">&#10094;</button>
+                <button class="fig-control-btn" onclick="moveFigSlider(1)">&#10095;</button>
+            </div>
+        </div>
+
+        <div class="figure-slider-viewport reveal">
+            <div class="figure-slider" id="figSlider">
+                <div class="figure-card">
+                    <a href="/figurler/fig-1.html" style="text-decoration: none; color: white;">
+                        <img src="../images/Çetin.png" alt="F1">
+                        <h3>Çetin</h3>
+                        <p class="price">1.250 TL</p>
+                    </a>
+                    <a href="/figurler/fig-1.html" class="quick-add-btn" >İncele</a>
+                </div>
+
+                <div class="figure-card">
+                    <a href="/figurler/fig-2.html" style="text-decoration: none; color: white;">
+                        <img src="../images/sahin.png" alt="F2">
+                        <h3>Sahin</h3>
+                        <p class="price">850 TL</p>
+                    </a>
+                    <a href="/figurler/fig-2.html" class="quick-add-btn" >İncele</a>
+                </div>
+                <div class="figure-card">
+                    <a href="/figurler/fig-3.html" style="text-decoration: none; color: white;">
+                        <img src="../images/Barlas.png" alt="F3">
+                        <h3>Barlas</h3>
+                        <p class="price">950 TL</p>
+                    </a>
+                    <a href="/figurler/fig-3.html" class="quick-add-btn" >İncele</a>
+                </div>
+                <div class="figure-card">
+                    <a href="figurler/fig-4.html" style="text-decoration: none; color: white;">
+                        <img src="../images/bozkurt.png" alt="F4">
+                        <h3>Bozkurt</h3>
+                        <p class="price">1.100 TL</p>
+                    </a>
+                    <a href="/figurler/fig-4.html" class="quick-add-btn" >İncele</a>
+                </div>
+                <div class="figure-card">
+                    <a href="/figurler/fig-5.html" style="text-decoration: none; color: white;">
+                        <img src="../images/erlikHan.png" alt="F5">
+                        <h3>Erlik Han</h3>
+                        <p class="price">1.400 TL</p>
+                    </a>
+                    <a href="/figurler/fig-5.html" class="quick-add-btn" >İncele</a>
+                </div>
+                <div class="figure-card">
+                    <a href="/figurler/fig-6.html" style="text-decoration: none; color: white;">
+                        <img src="../images/Burç.png" alt="F7">
+                        <h3>Burç</h3>
+                        <p class="price">750 TL</p>
+                    </a>
+                    <a href="/figurler/fig-6.html" class="quick-add-btn" >İncele</a>
+                </div>
+                <div class="figure-card">
+                    <a href="/figurler/fig-7.html" style="text-decoration: none; color: white;">
+                        <img src="../images/Uluç.png" alt="F8">
+                        <h3>Uluç</h3>
+                        <p class="price">1.600 TL</p>
+                    </a>
+                    <a href="/figurler/fig-7.html" class="quick-add-btn" >İncele</a>
+                </div>
+                <div class="figure-card">
+                    <a href="/figurler/fig-8.html" style="text-decoration: none; color: white;">
+                        <img src="../images/bulut.png" alt="F9">
+                        <h3>Bulut</h3>
+                        <p class="price">1.800 TL</p>
+                    </a>
+                    <a href="/figurler/fig-8.html" class="quick-add-btn" >İncele</a>
+                </div>
+                <div class="figure-card">
+                    <a href="/figurler/fig-9.html" style="text-decoration: none; color: white;">
+                        <img src="../images/mızrak.png" alt="F10">
+                        <h3>Mızrak</h3>
+                        <p class="price">2.500 TL</p>
+                    </a>
+                    <a href="/figurler/fig-9.html" class="quick-add-btn" >İncele</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Havacılık Market</h3>
+                <p>Türkiye'nin yerli ve milli teknolojilerini gururla sergileyen, havacılık tutkunları için özel koleksiyon figürleri sunan lider platform.</p>
+                <div class="social-icons"></div>
+            </div>
+            <div class="footer-section">
+                <h3>Hızlı Linkler</h3>
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="sayfalar/about.html">Hakkımızda</a></li>
+                    <li><a href="#extra-content">Portfolyo</a></li>
+                    <li><a href="#figure-sales">Figür Koleksiyonu</a></li>
+                    <li><a href="sayfalar/contact.html">İletişim</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Kurumsal</h3>
+                <ul>
+                    <li><a href="sayfalar/kvkk.html">KVKK Aydınlatma Metni</a></li>
+                    <li><a href="sayfalar/privacy.html">Gizlilik Politikası</a></li>
+                    <li><a href="sayfalar/sales.html">Mesafeli Satış Sözleşmesi</a></li>
+                    <li><a href="sayfalar/return.html">Teslimat ve İade</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Bülten Aboneliği</h3>
+                <p>Yeni projeler ve sınırlı sayıda üretilen figürlerden anında haberdar olmak için bildirimleri aktif edin.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 VADI Air Systems. Tüm Hakları Saklıdır.
+        </div>
+    </footer>
+
+    <script>
+        /* ANA SLIDER SCRIPT */
+        let currentSlide = 0;
+        const slider = document.getElementById('slider');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = dots.length;
+
+        function nextSlide() { 
+            if (currentSlide < totalSlides - 1) { 
+                currentSlide++; 
+            } else { 
+                currentSlide = 0; 
+            }
+            updateSlider(); 
+        }
+
+        function prevSlide() { 
+            if (currentSlide > 0) { 
+                currentSlide--; 
+            } else { 
+                currentSlide = totalSlides - 1; 
+            }
+            updateSlider(); 
+        }
+
+        function updateSlider() {
+            slider.style.transform = `translateX(${currentSlide * -100}%)`;
+            dots.forEach((dot, index) => dot.classList.toggle('active', index === currentSlide));
+        }
+
+        dots.forEach((dot, index) => dot.addEventListener('click', () => { currentSlide = index; updateSlider(); }));
+
+        /* FİGÜR SLIDER SCRIPT */
+        let figIndex = 0;
+        const figSlider = document.getElementById('figSlider');
+
+        function moveFigSlider(direction) {
+            const card = document.querySelector('.figure-card');
+            if(!card) return;
+            const cardWidth = card.offsetWidth + 20;
+            const viewport = document.querySelector('.figure-slider-viewport').offsetWidth;
+            const totalCards = document.querySelectorAll('.figure-card').length;
+            const visibleCards = Math.floor(viewport / cardWidth);
+            const maxIndex = Math.max(0, totalCards - visibleCards);
+
+            figIndex += (direction * 2);
+            if (figIndex < 0) figIndex = 0;
+            if (figIndex > maxIndex) figIndex = maxIndex;
+
+            figSlider.style.transform = `translateX(-${figIndex * cardWidth}px)`;
+        }
+
+        /* SEPET GÜNCELLEME VE BADGE SCRIPT */
+        function updateGlobalBadge() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const badge = document.getElementById('global-cart-count') || document.getElementById('cart-count');
+            if (badge) {
+                badge.innerText = cart.length;
+                badge.style.display = cart.length > 0 ? 'inline-block' : 'none';
+            }
+        }
+
+        function addToCart(name, price, img) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push({ name: name, price: price, img: img, quantity: 1 });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateGlobalBadge();
+            alert(`${name} sepete eklendi!`);
+        }
+
+        /* KAYDIRMA VE SAYAÇ EFEKTLERİ */
+        window.addEventListener('scroll', revealElements);
+        window.addEventListener('load', revealElements);
+
+        function revealElements() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                    if (el.id === 'counters') {
+                        startCounters();
+                    }
+                }
+            });
+        }
+
+        let countersStarted = false;
+        function startCounters() {
+            if (countersStarted) return;
+            countersStarted = true;
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200;
+
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 10);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        function closeIntro() {
+            const modal = document.getElementById('introModal');
+            const video = document.getElementById('vadiVideo');
+            
+            modal.style.opacity = '0';
+            if (video) video.pause();
+
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 500);
+        }
+
+        /* AYARLAR YÖNLENDİRME MEKANİZMASI */
+        function handleSettingsRedirect() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+            if (isLoggedIn) {
+                window.location.href = 'settings.html';
+            } else {
+                window.location.href = 'auth.html';
+            }
+        }
+
+        /* DİNAMİK NAVBAR YÜKLEME */
+        document.addEventListener("DOMContentLoaded", () => {
+            fetch('navbar.html?v=' + new Date().getTime())
+                .then(response => {
+                    if (!response.ok) throw new Error('navbar.html yüklenemedi');
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('navbar-placeholder').innerHTML = data;
+                    updateGlobalBadge();
+                })
+                .catch(error => {
+                    console.error('Navbar Yükleme Hatası:', error);
+                    updateGlobalBadge();
+                });
+        });
+        
+        
+       document.addEventListener('DOMContentLoaded', function() {
+    const scrollBtn = document.getElementById('scrollBtn');
+    const targetDiv = document.getElementById('extra-content');
+
+    if (scrollBtn && targetDiv) {
+        scrollBtn.addEventListener('click', function() {
+            targetDiv.scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start' // Hangi hizaya geleceğini netleştirir
+            });
+        });
+    }
+});
+    
+    </script>
+    <script src="../cart-system.js"></script>
+</body>
+</html>
