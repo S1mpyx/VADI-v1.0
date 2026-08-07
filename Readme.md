@@ -81,6 +81,19 @@ kişisel çalışmalar kapsamında hazırlanmıştır.
 - **Mevcut sürüm:** VADI v1.0
 
 ---
+# ▶️ Projeyi Çalıştırma
+
+Projeyi çalıştırmak için bilgisayarınızda öncelikle **Python** kurulu olmalıdır.
+
+1. Python'u resmi sitesinden indirip kurun.
+2. Python kurulumu tamamlandıktan sonra proje klasörünü açın.
+3. Proje içerisindeki **`start.bat`** dosyasını çalıştırın.
+4. Gerekli işlemler otomatik olarak başlatılacaktır.
+5. Site açıldığında tarayıcınız üzerinden görüntüleyebilirsiniz.
+
+> **Not:** `start.bat` dosyasının doğru çalışabilmesi için Python'un sistem PATH'ine eklenmiş olması gerekebilir.
+---
+
 
 # ⚠️ Uyarı
 
@@ -172,6 +185,18 @@ Türkiye • 2026
 - **Полная переработка проекта:** 2026
 - **Текущая версия:** VADI v1.0
 
+---
+# ▶️ Запуск проекта
+
+Для запуска проекта на компьютере должен быть установлен **Python**.
+
+1. Скачайте и установите Python с официального сайта.
+2. Откройте папку проекта.
+3. Запустите файл **`start.bat`**.
+4. Необходимые процессы будут запущены автоматически.
+5. После запуска сайт можно открыть в браузере.
+
+> **Примечание:** Для корректной работы файла `start.bat` может потребоваться добавить Python в системную переменную PATH.
 ---
 
 # ⚠️ Примечание
